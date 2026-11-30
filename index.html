@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BM GARAGE | Engineered Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --navy:#040b1c; --navy2:#07142e;
+  --blue:#1f6bff; --neon:#38b6ff; --ice:#a9d8ff; --muted:#7f8fae;
+  --line:rgba(56,182,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#dbe6fb;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Hero / heading ---------- */
+.svc-hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:12vh 6vw 8vh;
+  background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(31,107,255,.28),transparent 60%),linear-gradient(180deg,#000 0%,var(--navy) 100%);overflow:hidden}
+.svc-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:70px 70px;mask-image:radial-gradient(ellipse at 50% 100%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 100%,#000 0%,transparent 70%);opacity:.5}
+.eyebrow{font:500 .78rem 'Space Grotesk';letter-spacing:.42em;text-transform:uppercase;color:var(--neon);display:flex;align-items:center;gap:14px;margin-bottom:2.2rem;position:relative}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.svc-hero h2{font:700 clamp(2.6rem,9.4vw,9rem)/.92 'Space Grotesk';letter-spacing:-.035em;text-transform:uppercase;position:relative;max-width:14ch}
+.svc-hero h2 span{display:block;overflow:hidden}
+.svc-hero h2 span i{display:block;font-style:normal;transform:translateY(105%)}
+.svc-hero h2 .glow{background:linear-gradient(90deg,#fff 0%,var(--neon) 55%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc-hero p{max-width:560px;margin-top:2.4rem;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.7;color:var(--muted);font-weight:300;position:relative}
+.scroll-cue{position:absolute;left:6vw;bottom:5vh;font:500 .7rem 'Space Grotesk';letter-spacing:.3em;color:var(--muted);display:flex;align-items:center;gap:14px}
+.scroll-cue b{display:block;width:1px;height:54px;background:linear-gradient(var(--neon),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- Service rows ---------- */
+.svc{position:relative;min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4vw;padding:10vh 6vw;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at var(--gx,25%) 50%,rgba(31,107,255,.16),transparent 65%),linear-gradient(180deg,var(--navy) 0%,#000 50%,var(--navy) 100%)}
+.svc:nth-of-type(even){--gx:75%;grid-template-columns:1fr 1.25fr}
+.svc:nth-of-type(even) .svc-visual{order:2}
+.svc::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:.35}
+.svc-visual{position:relative;aspect-ratio:1.18/1;width:100%;max-height:78vh;border-radius:28px;
+  background:radial-gradient(circle at 50% 40%,rgba(31,107,255,.14),rgba(0,0,0,.2) 70%);
+  border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),inset 0 0 80px rgba(31,107,255,.08);overflow:hidden;
+  transition:border-color .5s,box-shadow .5s}
+.svc-visual::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.07),transparent 28%,transparent 72%,rgba(56,182,255,.06))}
+.svc-visual:hover{border-color:rgba(56,182,255,.55);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 60px rgba(31,107,255,.35),inset 0 0 80px rgba(31,107,255,.14)}
+.svc-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:22px;bottom:18px;font:500 .68rem 'Space Grotesk';letter-spacing:.25em;color:var(--neon);text-transform:uppercase;opacity:.8;z-index:2}
+.hud.r{left:auto;right:22px;top:18px;bottom:auto;color:var(--muted)}
+.svc-copy{position:relative;z-index:2}
+.num{font:700 clamp(5rem,12vw,11rem)/.8 'Space Grotesk';color:transparent;-webkit-text-stroke:1px rgba(56,182,255,.35);margin-bottom:-.15em;letter-spacing:-.04em}
+.svc-copy h3{font:700 clamp(2rem,4.2vw,4rem)/1 'Space Grotesk';letter-spacing:-.025em;text-transform:uppercase;margin-bottom:1.4rem}
+.svc-copy p{font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.75;color:var(--muted);font-weight:300;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:1.6rem 0 2.2rem}
+.tags span{font:500 .72rem 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ice);background:rgba(7,20,46,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.explore{display:inline-flex;align-items:center;gap:16px;font:500 .85rem 'Space Grotesk';letter-spacing:.24em;text-transform:uppercase;color:#fff;padding:6px 0;position:relative}
+.explore::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--neon),transparent);transform-origin:left;transition:transform .5s}
+.explore .arr{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--neon);transition:all .4s;box-shadow:0 0 0 rgba(56,182,255,0)}
+.explore:hover .arr{background:var(--blue);box-shadow:0 0 30px rgba(56,182,255,.7);transform:translateX(6px)}
+.explore:hover{color:var(--neon);text-shadow:0 0 18px rgba(56,182,255,.7)}
+.reveal{opacity:0;transform:translateY(40px)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:860px){
+  .svc,.svc:nth-of-type(even){grid-template-columns:1fr;min-height:auto;padding:9vh 6vw;gap:2.2rem}
+  .svc:nth-of-type(even) .svc-visual{order:0}
+  .svc-visual{aspect-ratio:1/1;max-height:none;border-radius:20px}
+  .svc-hero{padding-top:14vh}
+  .num{font-size:5.5rem}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}.svc-hero h2 span i{transform:none!important}}
+/* ---------- Top bar + language ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;
+  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.brand{font:500 1rem 'Space Grotesk';letter-spacing:.28em;color:#fff}.brand b{color:var(--neon);font-weight:700}
+.topbar nav{display:flex;align-items:center;gap:22px;font:500 .74rem 'Space Grotesk';letter-spacing:.18em;text-transform:uppercase}
+.topbar nav>a{color:var(--muted);transition:color .3s}.topbar nav>a:hover{color:#fff}
+.nav-cta{color:#fff!important;border:1px solid var(--neon);padding:9px 16px;border-radius:99px;transition:all .3s}
+.nav-cta:hover{background:var(--blue);box-shadow:0 0 24px rgba(56,182,255,.55)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:rgba(7,20,46,.6)}
+.lang button{all:unset;cursor:pointer;padding:8px 14px;font:500 .72rem 'Space Grotesk';letter-spacing:.1em;color:var(--muted);transition:all .3s}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 0 18px rgba(31,107,255,.6)}
+.lang button:focus-visible,.nav-cta:focus-visible,.bk-submit:focus-visible,.explore:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+@media (max-width:860px){.topbar nav>a:not(.nav-cta){display:none}.topbar nav{gap:10px}.nav-cta{padding:8px 12px}.brand{letter-spacing:.18em;font-size:.9rem}}
+@media (max-width:420px){.brand{display:none}.topbar{justify-content:flex-end}}
+
+/* ---------- Booking ---------- */
+.book{align-items:start;padding-top:12vh}
+.book .svc-visual{position:sticky;top:12vh;aspect-ratio:1/1.05}
+.bk-copy .eyebrow{margin-bottom:1rem}
+.bk-title{font:700 clamp(2.4rem,5vw,4.6rem)/1 'Space Grotesk';text-transform:uppercase;letter-spacing:-.03em;margin-bottom:1rem;background:linear-gradient(90deg,#fff,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-form{margin-top:1.8rem;display:grid;gap:16px;padding:clamp(18px,2.4vw,30px);border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(11,26,58,.72),rgba(2,6,16,.82));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px -30px #000,inset 0 0 60px rgba(31,107,255,.07);max-width:640px}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bk-row.r3{grid-template-columns:1.4fr .8fr 1fr}
+.fld{display:grid;gap:7px;min-width:0}
+.fld>span{font:500 .68rem 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase;color:var(--neon)}
+.fld input,.fld select,.fld textarea{width:100%;font:400 .98rem 'Inter',sans-serif;color:#fff;background:rgba(2,8,22,.8);border:1px solid rgba(56,182,255,.2);border-radius:12px;padding:13px 14px;transition:border-color .3s,box-shadow .3s;color-scheme:dark;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:#4d5d7e}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(56,182,255,.18),0 0 24px rgba(31,107,255,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{cursor:pointer}.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;font:500 .78rem 'Inter',sans-serif;letter-spacing:.02em;text-transform:none;color:var(--ice);padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(7,20,46,.6);transition:all .3s}
+.chip:hover span{border-color:var(--neon);box-shadow:0 0 18px rgba(56,182,255,.3)}
+.chip input:checked+span{background:linear-gradient(135deg,var(--blue),#1648b8);border-color:var(--neon);color:#fff;box-shadow:0 0 22px rgba(31,107,255,.6)}
+.chip input:focus-visible+span{outline:2px solid var(--neon);outline-offset:2px}
+.bk-submit{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border-radius:14px;box-sizing:border-box;
+  background:linear-gradient(135deg,var(--blue),#0d3fa8);font:700 .9rem 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;color:#fff;
+  box-shadow:0 0 0 rgba(56,182,255,0),inset 0 1px 0 rgba(255,255,255,.2);transition:all .35s}
+.bk-submit:hover{box-shadow:0 0 38px rgba(56,182,255,.6),inset 0 1px 0 rgba(255,255,255,.3);transform:translateY(-2px)}
+.bk-status{font-size:.9rem;color:var(--ice);min-height:1.2em}.bk-status.err{color:#ff8aa0}
+.bk-preview{white-space:pre-wrap;font:400 .85rem/1.6 'Inter',sans-serif;color:var(--ice);padding:14px;border-radius:12px;border:1px dashed var(--line);background:rgba(2,8,22,.7)}
+@media (max-width:860px){.book .svc-visual{position:relative;top:0;aspect-ratio:1/1}.bk-row,.bk-row.r3{grid-template-columns:1fr}}
+
+/* ---------- Arabic / RTL ---------- */
+html[lang=ar] body{font-family:'Cairo','Inter',system-ui,sans-serif}
+html[lang=ar] .svc-hero h2,html[lang=ar] .svc-copy h3,html[lang=ar] .num,html[lang=ar] .bk-title,html[lang=ar] .eyebrow,html[lang=ar] .explore,html[lang=ar] .tags span,html[lang=ar] .fld>span,html[lang=ar] .bk-submit,html[lang=ar] .topbar nav,html[lang=ar] .scroll-cue,html[lang=ar] .lang button{font-family:'Cairo',sans-serif;letter-spacing:0!important;text-transform:none}
+html[lang=ar] .svc-hero h2{line-height:1.15;max-width:none;font-weight:700}
+html[lang=ar] .svc-copy h3,html[lang=ar] .bk-title{line-height:1.25}
+html[lang=ar] .svc-copy p{line-height:1.95}
+html[lang=ar] .fld>span{font-size:.82rem}
+html[lang=ar] .brand{direction:ltr}
+[dir=rtl] .arr{transform:scaleX(-1)}
+[dir=rtl] .explore:hover .arr{transform:scaleX(-1) translateX(6px)}
+[dir=rtl] .explore::after{background:linear-gradient(270deg,var(--neon),transparent);transform-origin:right}
+[dir=rtl] .svc-hero h2{text-align:right}
+[dir=rtl] .scroll-cue{left:auto;right:6vw}
+[dir=rtl] .hud{left:auto;right:22px}[dir=rtl] .hud.r{right:auto;left:22px}
+[dir=rtl] .svc-visual{direction:ltr}
+[dir=rtl] .svc-visual .hud{direction:ltr}
+[dir=rtl] .num{direction:ltr;text-align:right}
+[dir=rtl] .topbar{direction:rtl}
+
+.incl{margin:0 0 2rem;max-width:46ch}
+.incl h4{font:500 .7rem 'Space Grotesk';letter-spacing:.24em;text-transform:uppercase;color:var(--neon);margin-bottom:.9rem}
+.incl ul{list-style:none;display:grid;gap:.6rem}
+.incl li{position:relative;padding-inline-start:26px;font-size:.98rem;line-height:1.5;color:#c3d3f0}
+.incl li::before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:12px;height:6px;border-left:2px solid var(--neon);border-bottom:2px solid var(--neon);transform:rotate(-45deg) scale(.9);filter:drop-shadow(0 0 5px var(--neon))}
+html[lang=ar] .incl h4{font-family:'Cairo',sans-serif;letter-spacing:0;text-transform:none;font-size:.9rem}
+.tags{margin:1.4rem 0 1.6rem}
+
+/* ---------- Workshop notes + less templated touches ---------- */
+.note{display:flex;gap:12px;align-items:baseline;margin:0 0 1.6rem;max-width:46ch;padding:12px 16px;border-inline-start:2px solid var(--neon);
+  background:linear-gradient(90deg,rgba(31,107,255,.12),transparent);font:italic 400 .95rem/1.5 'Inter',sans-serif;color:#d6e4ff;transform:rotate(-.6deg)}
+.note b{font:500 .62rem 'Space Grotesk';letter-spacing:.22em;text-transform:uppercase;color:var(--neon);font-style:normal;white-space:nowrap}
+html[lang=ar] .note{font-style:normal;font-family:'Cairo',sans-serif;transform:rotate(.6deg)}
+html[lang=ar] .note b{font-family:'Cairo',sans-serif;letter-spacing:0;text-transform:none;font-size:.8rem}
+.svc:nth-of-type(even) .num{transform:translateX(-.06em)}
+.svc:nth-of-type(3n) .svc-visual{border-radius:48px 8px 48px 8px}
+.svc:nth-of-type(3n+1) .svc-visual{border-radius:8px 48px 8px 48px}
+.svc-hero h2 i.glow{position:relative}
+.svc-hero::after{content:"No dealer queue. No guessing.";position:absolute;right:6vw;top:34%;transform:rotate(7deg);font:700 .72rem 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase;
+  color:var(--neon);border:1.5px solid var(--neon);padding:10px 16px;border-radius:6px;opacity:.85;box-shadow:0 0 22px rgba(56,182,255,.35)}
+html[lang=ar] .svc-hero::after{content:"من غير طوابير. من غير تخمين.";right:auto;left:6vw;font-family:'Cairo',sans-serif;letter-spacing:0;transform:rotate(-7deg)}
+@media (max-width:860px){.svc-hero::after{display:none}.note{transform:none}}
+
+/* ---------- Hero car ---------- */
+.hero-car{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-car canvas{width:100%;height:100%;display:block}
+.svc-hero h2,.svc-hero p,.svc-hero .eyebrow,.scroll-cue{z-index:2}
+.svc-hero h2{mix-blend-mode:normal;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+@media (max-width:860px){.svc-hero{padding-bottom:44vh}.hero-car{top:auto;height:46%;bottom:0}}
+
+/* ---------- Detail pages ---------- */
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.explore.alt{opacity:.8}
+.detail{position:fixed;inset:0;z-index:40;background:radial-gradient(1200px 700px at 70% 0%,#071a40 0%,#000 60%);overflow-y:auto;overflow-x:hidden;padding:0 0 80px;display:none;overscroll-behavior:contain}
+.detail.on{display:block}
+.dt-in{max-width:1180px;margin:0 auto;padding:96px 6vw 0}
+.dt-back{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;font:500 .74rem 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase;color:var(--neon);margin-bottom:2rem}
+.dt-back:hover{color:#fff}
+.dt-head{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+.dt-head h1{font:700 clamp(2.3rem,6vw,5rem)/1 'Space Grotesk';letter-spacing:-.03em;text-transform:uppercase;margin:.6rem 0 1.2rem;background:linear-gradient(90deg,#fff,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dt-head p{color:#c3d3f0;font-size:1.05rem;line-height:1.8;max-width:52ch}
+.dt-vis{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#0a1f4d,#02050f 70%)}
+.dt-vis canvas{position:absolute;inset:0;width:100%;height:100%}
+.dt-sec{margin-top:4.5rem}
+.dt-sec h2{font:500 .72rem 'Space Grotesk';letter-spacing:.26em;text-transform:uppercase;color:var(--neon);margin-bottom:1.3rem;display:flex;gap:14px;align-items:center}
+.dt-sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.dt-sec .txt{color:#c3d3f0;font-size:1.05rem;line-height:1.85;max-width:70ch}
+.dt-steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:st}
+.dt-steps li{counter-increment:st;padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(11,26,58,.7),rgba(2,6,16,.8));color:#d6e4ff;line-height:1.6;position:relative}
+.dt-steps li::before{content:"0" counter(st);display:block;font:700 1.9rem 'Space Grotesk';color:var(--neon);margin-bottom:.6rem;text-shadow:0 0 18px rgba(56,182,255,.5)}
+.dt-ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 30px;list-style:none}
+.dt-ben li{position:relative;padding-inline-start:28px;color:#d6e4ff;line-height:1.6}
+.dt-ben li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:12px;height:6px;border-left:2px solid var(--neon);border-bottom:2px solid var(--neon);transform:rotate(-45deg);filter:drop-shadow(0 0 5px var(--neon))}
+.dt-models{display:flex;flex-wrap:wrap;gap:10px}
+.dt-models span{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(7,20,46,.6);color:var(--ice);font-size:.9rem}
+.dt-faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.dt-faq summary{cursor:pointer;font:500 1.05rem 'Inter',sans-serif;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.dt-faq summary::after{content:"+";color:var(--neon);font-size:1.4rem;line-height:1}
+.dt-faq details[open] summary::after{content:"\2212"}
+.dt-faq p{margin-top:10px;color:#b8c8e6;line-height:1.75;max-width:70ch}
+.dt-cta{margin-top:5rem;padding:clamp(24px,4vw,48px);border-radius:28px;border:1px solid var(--neon);background:linear-gradient(135deg,rgba(31,107,255,.25),rgba(2,6,16,.9));display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;box-shadow:0 0 60px rgba(31,107,255,.25)}
+.dt-cta h3{font:700 clamp(1.5rem,3vw,2.4rem)/1.1 'Space Grotesk';text-transform:uppercase}
+.dt-cta p{color:#c3d3f0;margin-top:.5rem}
+.dt-cta a{display:inline-flex;gap:12px;padding:16px 26px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#0d3fa8);font:700 .88rem 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.dt-cta a:hover{box-shadow:0 0 38px rgba(56,182,255,.6)}
+html[lang=ar] .dt-head h1,html[lang=ar] .dt-sec h2,html[lang=ar] .dt-steps li::before,html[lang=ar] .dt-back,html[lang=ar] .dt-cta h3,html[lang=ar] .dt-cta a{font-family:'Cairo',sans-serif;letter-spacing:0;text-transform:none}
+html[lang=ar] .dt-sec .txt,html[lang=ar] .dt-head p{line-height:2}
+[dir=rtl] .dt-back .arr{transform:scaleX(1)}
+@media (max-width:860px){.dt-head{grid-template-columns:1fr}.dt-in{padding-top:84px}}
+
+</style>
+</head>
+<body>
+
+<!-- ============ BM GARAGE SERVICES SECTION (merge from here) ============ -->
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#services">BM <b>GARAGE</b></a>
+  <nav>
+    <a href="#svc-coding" data-i18n="nav.services">Services</a>
+    <a href="#booking" class="nav-cta" data-i18n="nav.book">Book now</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">العربية</button></div>
+  </nav>
+</header>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Service details"></div>
+<section id="services" aria-label="BM GARAGE services">
+
+  <header class="svc-hero">
+    <div class="hero-car" aria-hidden="true"><canvas data-scene="m3"></canvas></div>
+    <div class="eyebrow" data-i18n="hero.eyebrow">BM GARAGE / Services</div>
+    <h2 aria-label="Engineered services. Unlimited potential.">
+      <span><i data-i18n="h1">Engineered</i></span>
+      <span><i data-i18n="h2">Services.</i></span>
+      <span><i class="glow" data-i18n="h3">Unlimited</i></span>
+      <span><i class="glow" data-i18n="h4">Potential.</i></span>
+    </h2>
+    <p data-i18n="hero.p">Advanced BMW &amp; MINI technology solutions, designed to unlock performance, intelligence and a better driving experience.</p>
+    <div class="scroll-cue"><b></b><span data-i18n="scroll">SCROLL</span></div>
+  </header>
+
+  <!-- Edit titles, text and links below. data-scene picks the 3D visual. Texts live in the TRANSLATIONS object in the script. -->
+
+  <article class="svc" id="svc-coding">
+    <div class="svc-visual"><canvas data-scene="coding"></canvas><span class="hud">Live / Coding</span><span class="hud r">FDL · CAFD</span></div>
+    <div class="svc-copy">
+      <div class="num reveal">01</div>
+      <h3 class="reveal" data-i18n="coding.t">BMW &amp; MINI Coding</h3>
+      <p class="reveal" data-i18n="coding.d">Your car already has features switched off at the factory. We switch on the ones you want: lights, mirrors, the start-up screen, little things you notice every day. Nothing gets changed without a backup first.</p>
+      <div class="tags reveal"><span data-i18n="coding.c0">Lights</span><span data-i18n="coding.c1">Mirrors</span><span data-i18n="coding.c2">Start-up screen</span><span data-i18n="coding.c3">Video in motion</span></div>
+      <p class="note reveal"><b data-i18n="note.l">Bench note</b><span data-i18n="coding.n">Usually about an hour. You wait with a coffee.</span></p>
+      <div class="incl reveal"><h4 data-i18n="incl">What's included</h4><ul><li data-i18n="coding.i0">Backup of your original settings</li><li data-i18n="coding.i1">Lights, mirrors and comfort options</li><li data-i18n="coding.i2">Start-up screen and display options</li><li data-i18n="coding.i3">Everything tested before you drive off</li></ul></div>
+      <div class="links reveal"><a class="explore" href="#/s/coding"><span data-i18n="more">Full details</span><span class="arr">→</span></a><a class="explore alt" href="#booking" data-book="coding"><span data-i18n="explore">Book this one</span><span class="arr">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="svc" id="svc-diagnostics">
+    <div class="svc-visual"><canvas data-scene="diagnostics"></canvas><span class="hud">Scanning / All modules</span><span class="hud r">OBD · ISTA</span></div>
+    <div class="svc-copy">
+      <div class="num reveal">02</div>
+      <h3 class="reveal" data-i18n="diagnostics.t">Advanced Diagnostics</h3>
+      <p class="reveal" data-i18n="diagnostics.d">Warning light on and nobody can tell you why? We connect to every module, read what the car is actually saying, and show you the fault on screen. You leave knowing what is wrong and what it costs, before any part is touched.</p>
+      <div class="tags reveal"><span data-i18n="diagnostics.c0">Fault codes</span><span data-i18n="diagnostics.c1">Live data</span><span data-i18n="diagnostics.c2">Printed report</span></div>
+      <p class="note reveal"><b data-i18n="note.l">Bench note</b><span data-i18n="diagnostics.n">We show you the fault on the screen. No guessing.</span></p>
+      <div class="incl reveal"><h4 data-i18n="incl">What's included</h4><ul><li data-i18n="diagnostics.i0">Every control unit scanned</li><li data-i18n="diagnostics.i1">Faults explained in plain words</li><li data-i18n="diagnostics.i2">Live data checked while running</li><li data-i18n="diagnostics.i3">Printed report to keep</li></ul></div>
+      <div class="links reveal"><a class="explore" href="#/s/diagnostics"><span data-i18n="more">Full details</span><span class="arr">→</span></a><a class="explore alt" href="#booking" data-book="diagnostics"><span data-i18n="explore">Book this one</span><span class="arr">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="svc" id="svc-carplay">
+    <div class="svc-visual"><canvas data-scene="carplay"></canvas><span class="hud">Infotainment / Wireless</span><span class="hud r">iDrive</span></div>
+    <div class="svc-copy">
+      <div class="num reveal">03</div>
+      <h3 class="reveal" data-i18n="carplay.t">Apple CarPlay Activation</h3>
+      <p class="reveal" data-i18n="carplay.d">Maps, music and calls from your iPhone on the car screen. Wired or wireless, depending on what your car supports. We check that first so you do not pay for something that cannot work.</p>
+      <div class="tags reveal"><span data-i18n="carplay.c0">Wireless</span><span data-i18n="carplay.c1">Wired</span><span data-i18n="carplay.c2">Siri</span></div>
+      <p class="note reveal"><b data-i18n="note.l">Bench note</b><span data-i18n="carplay.n">Not every car can do wireless. We tell you straight.</span></p>
+      <div class="incl reveal"><h4 data-i18n="incl">What's included</h4><ul><li data-i18n="carplay.i0">Check your system supports it</li><li data-i18n="carplay.i1">Activation, wired or wireless</li><li data-i18n="carplay.i2">Pairing with your iPhone</li><li data-i18n="carplay.i3">Short test run</li></ul></div>
+      <div class="links reveal"><a class="explore" href="#/s/carplay"><span data-i18n="more">Full details</span><span class="arr">→</span></a><a class="explore alt" href="#booking" data-book="carplay"><span data-i18n="explore">Book this one</span><span class="arr">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="svc" id="svc-navigation">
+    <div class="svc-visual"><canvas data-scene="navigation"></canvas><span class="hud">Route / Active</span><span class="hud r">Map update</span></div>
+    <div class="svc-copy">
+      <div class="num reveal">04</div>
+      <h3 class="reveal" data-i18n="navigation.t">Navigation Updates</h3>
+      <p class="reveal" data-i18n="navigation.d">Old maps send you down roads that changed years ago. We load the current map for your region and drive a test route so you know it works before you leave.</p>
+      <div class="tags reveal"><span data-i18n="navigation.c0">Current maps</span><span data-i18n="navigation.c1">Test route</span><span data-i18n="navigation.c2">Your region</span></div>
+      <p class="note reveal"><b data-i18n="note.l">Bench note</b><span data-i18n="navigation.n">Bring the car with a quarter tank. We drive the test route.</span></p>
+      <div class="incl reveal"><h4 data-i18n="incl">What's included</h4><ul><li data-i18n="navigation.i0">Current map for your region</li><li data-i18n="navigation.i1">Installed and activated</li><li data-i18n="navigation.i2">Test route driven</li><li data-i18n="navigation.i3">Old version noted, just in case</li></ul></div>
+      <div class="links reveal"><a class="explore" href="#/s/navigation"><span data-i18n="more">Full details</span><span class="arr">→</span></a><a class="explore alt" href="#booking" data-book="navigation"><span data-i18n="explore">Book this one</span><span class="arr">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="svc" id="svc-software">
+    <div class="svc-visual"><canvas data-scene="software"></canvas><span class="hud">ECU / Flashing</span><span class="hud r">DME · DDE</span></div>
+    <div class="svc-copy">
+      <div class="num reveal">05</div>
+      <h3 class="reveal" data-i18n="software.t">Software Programming</h3>
+      <p class="reveal" data-i18n="software.d">Some bugs only go away with a software update: a laggy screen, a module that drops out, a gearbox that hesitates. We flash it with the car on a stable power supply, because a dead battery mid-flash is how modules get ruined.</p>
+      <div class="tags reveal"><span data-i18n="software.c0">ECU flash</span><span data-i18n="software.c1">Updates</span><span data-i18n="software.c2">Checked after</span></div>
+      <p class="note reveal"><b data-i18n="note.l">Bench note</b><span data-i18n="software.n">Longer job. We keep the car on charge the whole time.</span></p>
+      <div class="incl reveal"><h4 data-i18n="incl">What's included</h4><ul><li data-i18n="software.i0">Right software version found first</li><li data-i18n="software.i1">Flashed on stable power</li><li data-i18n="software.i2">Checked before and after</li><li data-i18n="software.i3">Faults cleared at the end</li></ul></div>
+      <div class="links reveal"><a class="explore" href="#/s/software"><span data-i18n="more">Full details</span><span class="arr">→</span></a><a class="explore alt" href="#booking" data-book="software"><span data-i18n="explore">Book this one</span><span class="arr">→</span></a></div>
+    </div>
+  </article>
+
+  <article class="svc" id="svc-retrofit">
+    <div class="svc-visual"><canvas data-scene="retrofit"></canvas><span class="hud">Interior / Upgrades</span><span class="hud r">Retrofit</span></div>
+    <div class="svc-copy">
+      <div class="num reveal">06</div>
+      <h3 class="reveal" data-i18n="retrofit.t">Retrofit Solutions</h3>
+      <p class="reveal" data-i18n="retrofit.d">Rear camera, ambient light, a digital cluster: things your model never came with. We fit the part, run the wiring neat, and code it so the car treats it like it was built in.</p>
+      <div class="tags reveal"><span data-i18n="retrofit.c0">Cameras</span><span data-i18n="retrofit.c1">Ambient light</span><span data-i18n="retrofit.c2">Displays</span></div>
+      <p class="note reveal"><b data-i18n="note.l">Bench note</b><span data-i18n="retrofit.n">Send photos of your car first. We quote after we see them.</span></p>
+      <div class="incl reveal"><h4 data-i18n="incl">What's included</h4><ul><li data-i18n="retrofit.i0">Part matched to your exact model</li><li data-i18n="retrofit.i1">Neat wiring, no loose ends</li><li data-i18n="retrofit.i2">Coded to work like original</li><li data-i18n="retrofit.i3">Final test of every function</li></ul></div>
+      <div class="links reveal"><a class="explore" href="#/s/retrofit"><span data-i18n="more">Full details</span><span class="arr">→</span></a><a class="explore alt" href="#booking" data-book="retrofit"><span data-i18n="explore">Book this one</span><span class="arr">→</span></a></div>
+    </div>
+  </article>
+
+
+  <!-- ===== BOOKING ===== -->
+  <section class="svc book" id="booking" aria-label="Booking">
+    <div class="svc-visual"><canvas data-scene="booking"></canvas><span class="hud">Reserve / Workshop</span><span class="hud r">BM GARAGE</span></div>
+    <div class="svc-copy bk-copy">
+      <div class="eyebrow reveal" data-i18n="b.eyebrow">Book a service</div>
+      <h3 class="bk-title reveal" data-i18n="b.title">Book your slot.</h3>
+      <p class="reveal" data-i18n="b.sub">Tell us about your car and the service you need. We confirm your appointment on WhatsApp.</p>
+      <form id="bkForm" class="bk-form reveal" novalidate>
+        <div class="bk-row">
+          <label class="fld"><span data-i18n="b.name">Full name</span><input name="name" autocomplete="name" data-i18n-ph="b.ph.name" placeholder="e.g. Ahmed Hassan" required></label>
+          <label class="fld"><span data-i18n="b.phone">WhatsApp number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1X XXXX XXXX" dir="ltr" required></label>
+        </div>
+        <div class="bk-row r3">
+          <label class="fld"><span data-i18n="b.model">Model</span><input name="model" data-i18n-ph="b.ph.model" placeholder="e.g. BMW 320i F30, MINI Cooper" dir="auto"></label>
+          <label class="fld"><span data-i18n="b.year">Year</span><select name="year"><option value="" data-i18n="b.select">Select</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option></select></label>
+          <label class="fld"><span data-i18n="b.system">Current system</span><select name="system"><option value="" data-i18n="b.select">Select</option><option value="EntryNav">EntryNav</option><option value="EntryNav2">EntryNav2</option><option value="NBT">NBT</option><option value="NBT EVO">NBT EVO</option><option value="MGU / iDrive 7">MGU / iDrive 7</option><option value="MGU / iDrive 8">MGU / iDrive 8</option><option value="Not sure" data-i18n="b.notsure">Not sure</option></select></label>
+        </div>
+        <div class="fld"><span data-i18n="b.s3">Services</span><div class="chips"><label class="chip"><input type="checkbox" name="svc" value="coding" data-name-en="BMW & MINI Coding" data-name-ar="برمجة وكودينج BMW و MINI"><span data-i18n="coding.t">BMW &amp; MINI Coding</span></label><label class="chip"><input type="checkbox" name="svc" value="diagnostics" data-name-en="Advanced Diagnostics" data-name-ar="التشخيص المتقدم"><span data-i18n="diagnostics.t">Advanced Diagnostics</span></label><label class="chip"><input type="checkbox" name="svc" value="carplay" data-name-en="Apple CarPlay Activation" data-name-ar="تفعيل Apple CarPlay"><span data-i18n="carplay.t">Apple CarPlay Activation</span></label><label class="chip"><input type="checkbox" name="svc" value="navigation" data-name-en="Navigation Updates" data-name-ar="تحديث الخرائط"><span data-i18n="navigation.t">Navigation Updates</span></label><label class="chip"><input type="checkbox" name="svc" value="software" data-name-en="Software Programming" data-name-ar="برمجة السوفت وير"><span data-i18n="software.t">Software Programming</span></label><label class="chip"><input type="checkbox" name="svc" value="retrofit" data-name-en="Retrofit Solutions" data-name-ar="حلول التطوير (Retrofit)"><span data-i18n="retrofit.t">Retrofit Solutions</span></label></div></div>
+        <div class="bk-row">
+          <label class="fld"><span data-i18n="b.date">Preferred date</span><input name="date" type="date"></label>
+          <label class="fld"><span data-i18n="b.time">Preferred time</span><select name="time"><option value="" data-i18n="b.select">Select</option><option value="m" data-i18n="b.t.m">Morning</option><option value="a" data-i18n="b.t.a">Afternoon</option><option value="e" data-i18n="b.t.e">Evening</option></select></label>
+        </div>
+        <label class="fld"><span data-i18n="b.notes">Notes (optional)</span><textarea name="notes" rows="2" dir="auto"></textarea></label>
+        <button class="bk-submit" type="submit"><span data-i18n="b.submit">Send booking request</span><span class="arr">→</span></button>
+        <p class="bk-status" id="bkStatus" role="status" aria-live="polite"></p>
+        <pre class="bk-preview" id="bkPreview" hidden></pre>
+      </form>
+    </div>
+  </section>
+
+</section>
+<!-- ============ END SERVICES SECTION ============ -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const NEON=0x38b6ff, BLUE=0x1f6bff, ICE=0xa9d8ff, NAVY=0x050d22;
+const mobile=matchMedia('(max-width:860px)').matches;
+const mats={
+  glow:(c=NEON,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false}),
+  line:(c=NEON,o=.9)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false}),
+  metal:()=>new THREE.MeshStandardMaterial({color:0x0a1226,metalness:.95,roughness:.28}),
+  glass:()=>new THREE.MeshPhysicalMaterial({color:0x0b1a3a,metalness:.2,roughness:.1,transparent:true,opacity:.55})
+};
+function lights(s){
+  s.add(new THREE.AmbientLight(0x223355,1.2));
+  const a=new THREE.PointLight(NEON,60,30);a.position.set(-4,3,4);s.add(a);
+  const b=new THREE.PointLight(BLUE,50,30);b.position.set(4,-1,3);s.add(b);
+}
+function edges(geo,c=NEON,o=.8){return new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),mats.line(c,o));}
+function floorGrid(s,y=-1.5,size=14){
+  const g=new THREE.GridHelper(size,28,BLUE,0x0e2a66);g.position.y=y;
+  g.material.transparent=true;g.material.opacity=.45;s.add(g);return g;
+}
+function particles(n,spread,c=NEON,size=.04){
+  const p=new Float32Array(n*3);for(let i=0;i<n*3;i++)p[i]=(Math.random()-.5)*spread;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  return new THREE.Points(g,new THREE.PointsMaterial({color:c,size,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+}
+function carBody(){
+  const g=new THREE.Group();
+  const prof=new THREE.Shape();
+  prof.moveTo(-2.3,0);prof.lineTo(-2.3,.45);prof.quadraticCurveTo(-2.25,.65,-1.7,.72);
+  prof.lineTo(-.9,.78);prof.quadraticCurveTo(-.5,1.3,.3,1.32);prof.lineTo(.95,1.28);
+  prof.quadraticCurveTo(1.5,1.0,1.85,.72);prof.lineTo(2.25,.6);prof.quadraticCurveTo(2.35,.5,2.3,.1);prof.lineTo(2.2,0);prof.lineTo(-2.3,0);
+  const geo=new THREE.ExtrudeGeometry(prof,{depth:1.5,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:1});
+  geo.translate(0,0,-.75);
+  const m=new THREE.Mesh(geo,mats.metal());g.add(m);g.add(edges(geo,NEON,.55));
+  for(const [x,z] of [[-1.45,.78],[1.45,.78],[-1.45,-.78],[1.45,-.78]]){
+    const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,28),new THREE.MeshStandardMaterial({color:0x020510,metalness:.8,roughness:.4}));
+    w.rotation.x=Math.PI/2;w.position.set(x,.38,z);g.add(w);
+    const r=new THREE.Mesh(new THREE.TorusGeometry(.42,.02,8,40),mats.glow(NEON,.9));r.position.set(x,.38,z+(z>0?.15:-.15));g.add(r);
+  }
+  for(const z of[-.5,.5]){const h=new THREE.Mesh(new THREE.BoxGeometry(.05,.07,.28),mats.glow(ICE));h.position.set(2.32,.5,z);g.add(h);}
+  return g;
+}
+function textTex(draw,w=512,h=512){
+  const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+
+/* ---------------- Scenes ---------------- */
+const scenes={};
+
+scenes.coding=(s,cam)=>{
+  cam.position.set(0,.8,8);lights(s);
+  const dash=new THREE.Group();s.add(dash);
+  // dashboard arc
+  const arc=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,1.3,64,1,true,Math.PI*.2,Math.PI*.6),new THREE.MeshStandardMaterial({color:0x070f24,metalness:.9,roughness:.3,side:THREE.DoubleSide}));
+  arc.rotation.y=Math.PI*.5+Math.PI*.5;arc.position.set(0,-.9,-1.5);dash.add(arc);
+  // gauges
+  const gaugeTex=(label,val)=>textTex((c,w,h)=>{
+    c.fillStyle='#02060f';c.fillRect(0,0,w,h);
+    c.strokeStyle='#38b6ff';c.lineWidth=6;c.shadowColor='#38b6ff';c.shadowBlur=24;
+    for(let i=0;i<48;i++){const a=Math.PI*.8+i/47*Math.PI*1.4;const l=i%6==0?34:18;
+      c.globalAlpha=i/47<val?1:.25;c.beginPath();c.moveTo(w/2+Math.cos(a)*(190-l),h/2+Math.sin(a)*(190-l));c.lineTo(w/2+Math.cos(a)*190,h/2+Math.sin(a)*190);c.stroke();}
+    c.globalAlpha=1;c.fillStyle='#fff';c.shadowBlur=18;c.font='700 110px Space Grotesk,sans-serif';c.textAlign='center';c.fillText(label,w/2,h/2+30);
+    c.font='400 28px Inter,sans-serif';c.fillStyle='#38b6ff';c.fillText('CODING ACTIVE',w/2,h/2+90);
+  });
+  const gl=[];
+  [[-2.2,0,'72',.72],[2.2,0,'180',.55]].forEach(([x,y,l,v])=>{
+    const m=new THREE.Mesh(new THREE.CircleGeometry(1.25,64),new THREE.MeshBasicMaterial({map:gaugeTex(l,v)}));
+    m.position.set(x,y,0);m.rotation.y=x<0?.35:-.35;dash.add(m);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.28,.025,12,80),mats.glow());ring.position.copy(m.position);ring.rotation.y=m.rotation.y;dash.add(ring);gl.push(ring);
+  });
+  // central code screen
+  const cs=textTex((c,w,h)=>{c.fillStyle='#030a1c';c.fillRect(0,0,w,h);c.font='500 22px monospace';
+    const L=['FA_ZUSTAND  VO_CODING','0x0C  LIGHT_DRL   = aktiv','0x1A  COMFORT_CL  = aktiv','0x2F  DISPLAY_CLK = 12h','0x31  STARTUP_ANI = on','0x44  MIRROR_FLD  = aktiv','0x4B  VIDEO_IN_MV = aktiv','0x52  SPEED_WARN  = 120','WRITE CAFD ......... OK'];
+    L.forEach((t,i)=>{c.fillStyle=i==0||i==8?'#fff':(i%2?'#38b6ff':'#1f6bff');c.fillText(t,24,50+i*50);});
+    c.strokeStyle='#1f6bff';c.strokeRect(2,2,w-4,h-4);},512,512);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1),new THREE.MeshBasicMaterial({map:cs}));scr.position.set(0,.1,.2);dash.add(scr);
+  scr.add(edges(new THREE.BoxGeometry(2.1,2.1,.02),NEON,.9));
+  // floating code bits
+  const bits=[];for(let i=0;i<18;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(.35+Math.random()*.6,.045),mats.glow(i%3?BLUE:NEON,.7));
+    b.position.set((Math.random()-.5)*7,(Math.random()-.3)*3.5,(Math.random()-.2)*3);b.userData.s=.2+Math.random()*.5;s.add(b);bits.push(b);}
+  const p=particles(160,9);s.add(p);
+  return(t,m)=>{dash.rotation.y=m.x*.25;dash.rotation.x=-m.y*.12+Math.sin(t*.5)*.03;
+    gl.forEach((r,i)=>r.material.opacity=.6+.4*Math.sin(t*2+i));
+    bits.forEach(b=>{b.position.y+=b.userData.s*.004;if(b.position.y>2.4)b.position.y=-2;});p.rotation.y=t*.03;};
+};
+
+scenes.diagnostics=(s,cam)=>{
+  cam.position.set(5.2,2.6,7.4);cam.lookAt(0,.2,0);lights(s);
+  const car=carBody();car.position.y=-.2;s.add(car);floorGrid(s,-.6);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.3,.015,8,120),mats.glow());ring.rotation.x=Math.PI/2;ring.position.y=-.55;s.add(ring);
+  const ring2=ring.clone();ring2.scale.setScalar(.7);s.add(ring2);
+  // scan plane
+  const sc=new THREE.Mesh(new THREE.PlaneGeometry(.01,2.2),mats.glow(NEON,.0));
+  const scan=new THREE.Mesh(new THREE.PlaneGeometry(5.4,1.9),new THREE.MeshBasicMaterial({color:NEON,transparent:true,opacity:.12,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+  scan.rotation.y=Math.PI/2;scan.position.y=.7;s.add(scan);
+  const scanEdge=new THREE.LineSegments(new THREE.EdgesGeometry(scan.geometry),mats.line(ICE,1));scan.add(scanEdge);
+  // nodes + connections
+  const nodes=[];const pts=[[1.9,.7,0],[-1.7,.8,.6],[0,1.4,0],[1.45,.4,.9],[-1.45,.4,-.9],[.2,.5,-.5],[-2,.6,-.3]];
+  const lg=new THREE.BufferGeometry();const arr=new Float32Array(pts.length*6);lg.setAttribute('position',new THREE.BufferAttribute(arr,3));
+  const lines=new THREE.LineSegments(lg,mats.line(NEON,.55));s.add(lines);
+  pts.forEach((p,i)=>{const n=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),mats.glow(ICE));n.position.set(p[0],p[1]-.2,p[2]);s.add(n);
+    const h=new THREE.Mesh(new THREE.RingGeometry(.13,.15,28),mats.glow(NEON,.8));h.position.copy(n.position);s.add(h);n.userData.h=h;nodes.push(n);});
+  const orbit=[];for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),mats.glow(i%2?NEON:ICE));d.userData={r:2.6+Math.random()*.9,a:Math.random()*6.28,sp:.3+Math.random()*.5,y:Math.random()*1.8-.2};s.add(d);orbit.push(d);}
+  return(t,m)=>{
+    car.rotation.y=t*.15+m.x*.5;
+    scan.position.x=Math.sin(t*.9)*2.4;
+    ring.rotation.z=t*.2;ring2.rotation.z=-t*.3;
+    const c=new THREE.Vector3(0,.6,0);
+    nodes.forEach((n,i)=>{const o=Math.sin(t*3+i)*.5+.5;n.userData.h.scale.setScalar(1+o*.7);n.userData.h.material.opacity=.9-o*.7;n.userData.h.lookAt(cam.position);
+      const p=n.position;arr.set([p.x,p.y,p.z,Math.cos(t*.8+i)*3.2,-.55,Math.sin(t*.8+i)*3.2],i*6);});
+    lg.attributes.position.needsUpdate=true;
+    orbit.forEach(d=>{const u=d.userData;u.a+=u.sp*.01;d.position.set(Math.cos(u.a)*u.r,u.y,Math.sin(u.a)*u.r);});
+  };
+};
+
+scenes.carplay=(s,cam)=>{
+  cam.position.set(0,0,6.2);lights(s);
+  const icons=[['#34c759','Phone'],['#1f6bff','Maps'],['#ff375f','Music'],['#38b6ff','Msgs'],['#ff9f0a','Podcast'],['#8e5cff','Audio'],['#2dd4bf','Calendar'],['#ffffff','Settings']];
+  const tex=textTex((c,w,h)=>{
+    const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#030a1f');g.addColorStop(1,'#0a2a6b');c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.fillStyle='rgba(56,182,255,.15)';c.beginPath();c.arc(w*.8,h*.1,300,0,7);c.fill();
+    c.fillStyle='#fff';c.font='500 54px Inter,sans-serif';c.fillText('9:41',60,90);
+    c.font='400 30px Inter,sans-serif';c.fillStyle='#8fb5ff';c.fillText('BMW  ·  CarPlay',w-330,86);
+    icons.forEach((ic,i)=>{const x=70+(i%4)*235,y=170+Math.floor(i/4)*250;
+      c.shadowColor=ic[0];c.shadowBlur=30;c.fillStyle=ic[0];rr(c,x,y,170,170,40);c.fill();c.shadowBlur=0;
+      c.fillStyle='rgba(255,255,255,.9)';c.font='500 28px Inter,sans-serif';c.textAlign='center';c.fillText(ic[1],x+85,y+215);c.textAlign='left';});
+    // now playing bar
+    c.fillStyle='rgba(255,255,255,.08)';rr(c,60,680,w-120,150,30);c.fill();
+    c.fillStyle='#38b6ff';rr(c,90,705,100,100,22);c.fill();
+    c.fillStyle='#fff';c.font='500 34px Inter,sans-serif';c.fillText('Midnight Drive',215,745);c.fillStyle='#8fb5ff';c.font='400 26px Inter,sans-serif';c.fillText('Now Playing',215,790);
+    c.fillStyle='rgba(255,255,255,.25)';c.fillRect(580,755,330,6);c.fillStyle='#38b6ff';c.fillRect(580,755,170,6);
+  },1024,880);
+  const grp=new THREE.Group();s.add(grp);
+  const W=4.6,H=W*880/1024;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(W+.16,H+.16,.12),new THREE.MeshStandardMaterial({color:0x0a1226,metalness:1,roughness:.2}));grp.add(body);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:tex}));scr.position.z=.07;grp.add(scr);
+  const rim=edges(new THREE.BoxGeometry(W+.16,H+.16,.12),NEON,.9);grp.add(rim);
+  const halo=new THREE.Mesh(new THREE.PlaneGeometry(W*1.5,H*1.7),new THREE.MeshBasicMaterial({map:textTex((c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,10,w/2,h/2,w/2);g.addColorStop(0,'rgba(31,107,255,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h);},256,256),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));halo.position.z=-.4;grp.add(halo);
+  // glass sheen
+  const sheen=new THREE.Mesh(new THREE.PlaneGeometry(W*.35,H*1.3),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false}));sheen.position.z=.09;sheen.rotation.z=.4;grp.add(sheen);
+  const p=particles(120,9);s.add(p);
+  return(t,m)=>{grp.rotation.y=m.x*.45+Math.sin(t*.6)*.12;grp.rotation.x=-m.y*.3+Math.sin(t*.8)*.04;grp.position.y=Math.sin(t)*.12;
+    sheen.position.x=Math.sin(t*.7)*W*.4;p.rotation.y=t*.04;};
+};
+
+scenes.navigation=(s,cam)=>{
+  cam.position.set(0,5.4,7.6);cam.lookAt(0,0,0);lights(s);
+  const map=new THREE.Group();s.add(map);
+  const base=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.MeshStandardMaterial({color:0x040a1a,metalness:.8,roughness:.5}));base.rotation.x=-Math.PI/2;map.add(base);
+  const g=new THREE.GridHelper(10,20,BLUE,0x0c2358);g.position.y=.01;g.material.transparent=true;g.material.opacity=.5;map.add(g);
+  // blocks
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const bm=new THREE.MeshStandardMaterial({color:0x08132e,metalness:.7,roughness:.35});
+  for(let i=0;i<70;i++){const x=Math.round((rnd()-.5)*18)/2,z=Math.round((rnd()-.5)*18)/2;
+    if(Math.abs(x)<.6&&Math.abs(z)<.6)continue;
+    const h=.2+rnd()*rnd()*2.2,w=.3+rnd()*.35;const geo=new THREE.BoxGeometry(w,h,w);
+    const b=new THREE.Mesh(geo,bm);b.position.set(x,h/2,z);map.add(b);const e=edges(geo,NEON,.35);e.position.copy(b.position);map.add(e);}
+  // route
+  const curve=new THREE.CatmullRomCurve3([[-4,.05,3.5],[-2.5,.05,2.4],[-1.5,.05,.6],[0,.05,.2],[1.2,.05,-1],[2.6,.05,-1.4],[3.6,.05,-3.4]].map(p=>new THREE.Vector3(...p)));
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.06,8,false),mats.glow(NEON,.95));map.add(tube);
+  const tube2=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.16,8,false),mats.glow(BLUE,.22));map.add(tube2);
+  const pin=new THREE.Group();const cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.6,24),mats.glow(ICE));cone.rotation.x=Math.PI;cone.position.y=.9;pin.add(cone);
+  const pr=new THREE.Mesh(new THREE.RingGeometry(.25,.3,32),mats.glow(NEON,.8));pr.rotation.x=-Math.PI/2;pr.position.y=.06;pin.add(pr);
+  pin.position.copy(curve.getPoint(1));map.add(pin);
+  const car=new THREE.Mesh(new THREE.SphereGeometry(.12,16,16),mats.glow(0xffffff));map.add(car);
+  const tr=particles(1,1);
+  return(t,m)=>{map.rotation.y=Math.sin(t*.2)*.35+m.x*.3;map.rotation.x=m.y*.08;
+    car.position.copy(curve.getPoint((t*.1)%1));car.position.y=.15;
+    pin.children[0].position.y=.9+Math.sin(t*3)*.12;pr.scale.setScalar(1+((t*1.2)%1)*1.6);pr.material.opacity=.8*(1-((t*1.2)%1));};
+};
+
+scenes.software=(s,cam)=>{
+  cam.position.set(0,3.4,5.4);cam.lookAt(0,0,0);lights(s);
+  const grp=new THREE.Group();s.add(grp);
+  const pcb=new THREE.Mesh(new THREE.BoxGeometry(5.2,.12,3.6),new THREE.MeshStandardMaterial({color:0x061230,metalness:.8,roughness:.4}));grp.add(pcb);
+  grp.add(edges(new THREE.BoxGeometry(5.2,.12,3.6),NEON,.5));
+  // traces
+  const tl=[];const paths=[];
+  const chip=new THREE.Mesh(new THREE.BoxGeometry(1.5,.22,1.5),new THREE.MeshStandardMaterial({color:0x020510,metalness:1,roughness:.15}));chip.position.y=.17;grp.add(chip);
+  const ce=edges(new THREE.BoxGeometry(1.5,.22,1.5),ICE,.9);ce.position.y=.17;grp.add(ce);
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:textTex((c,w,h)=>{c.fillStyle='#02050d';c.fillRect(0,0,w,h);c.fillStyle='#38b6ff';c.shadowColor='#38b6ff';c.shadowBlur=20;c.font='700 90px Space Grotesk,sans-serif';c.textAlign='center';c.fillText('ECU',w/2,200);c.font='400 34px monospace';c.fillStyle='#fff';c.fillText('MG1CS',w/2,270);c.fillText('FLASH 100%',w/2,330);c.strokeStyle='#1f6bff';c.lineWidth=3;c.strokeRect(30,30,w-60,h-60);})}));lab.rotation.x=-Math.PI/2;lab.position.y=.29;grp.add(lab);
+  const small=[[-1.9,-1.1],[1.9,-1.1],[-1.9,1.1],[2.0,1.0],[0,-1.4],[0,1.4]];
+  small.forEach(([x,z])=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.6,.14,.4),new THREE.MeshStandardMaterial({color:0x0a1226,metalness:.9,roughness:.3}));c.position.set(x,.13,z);grp.add(c);
+    const e=edges(new THREE.BoxGeometry(.6,.14,.4),NEON,.7);e.position.copy(c.position);grp.add(e);
+    const pts=[new THREE.Vector3(x,.07,z),new THREE.Vector3(x*.5,.07,z),new THREE.Vector3(x*.5,.07,z*.4),new THREE.Vector3(Math.sign(x||1)*.75,.07,z*.4*0+Math.sign(z)*.3)];
+    const cv=new THREE.CatmullRomCurve3(pts,false,'catmullrom',.01);paths.push(cv);
+    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv.getPoints(30)),mats.line(BLUE,.7)));});
+  // packets
+  const pk=[];paths.forEach((cv,i)=>{for(let k=0;k<4;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),mats.glow(k%2?ICE:NEON));d.userData={cv,o:k/4,sp:.15+i*.02};grp.add(d);pk.push(d);}});
+  // vertical streams
+  const N=260;const sp=new Float32Array(N*3);const sv=[];
+  for(let i=0;i<N;i++){sp[i*3]=(Math.random()-.5)*5;sp[i*3+1]=Math.random()*4;sp[i*3+2]=(Math.random()-.5)*3.4;sv.push(.01+Math.random()*.03);}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  grp.add(new THREE.Points(sg,new THREE.PointsMaterial({color:NEON,size:.05,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false})));
+  return(t,m)=>{grp.rotation.y=Math.sin(t*.25)*.45+m.x*.3;grp.rotation.x=m.y*.1;
+    pk.forEach(d=>{const u=d.userData;d.position.copy(u.cv.getPoint((t*u.sp+u.o)%1));});
+    for(let i=0;i<N;i++){sp[i*3+1]+=sv[i];if(sp[i*3+1]>4)sp[i*3+1]=0;}sg.attributes.position.needsUpdate=true;
+    chip.material.emissive=new THREE.Color(BLUE);chip.material.emissiveIntensity=.15+.15*Math.sin(t*3);};
+};
+
+scenes.retrofit=(s,cam)=>{
+  cam.position.set(0,.9,8.6);lights(s);
+  const grp=new THREE.Group();s.add(grp);
+  const dm=new THREE.MeshStandardMaterial({color:0x070f24,metalness:.9,roughness:.3});
+  const dash=new THREE.Mesh(new THREE.BoxGeometry(7,1.1,1.4),dm);dash.position.set(0,-.9,-1.2);grp.add(dash);
+  const dash2=new THREE.Mesh(new THREE.BoxGeometry(7.1,.2,1.5),dm);dash2.position.set(0,-.25,-1.2);grp.add(dash2);
+  const dl=edges(new THREE.BoxGeometry(7,1.1,1.4),NEON,.4);dl.position.copy(dash.position);grp.add(dl);
+  // ambient strip
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(6.8,.03,.03),mats.glow(NEON));strip.position.set(0,-.33,-.4);grp.add(strip);
+  const strip2=new THREE.Mesh(new THREE.BoxGeometry(6.8,.2,.1),mats.glow(BLUE,.18));strip2.position.copy(strip.position);grp.add(strip2);
+  // steering wheel
+  const wheel=new THREE.Group();const rim=new THREE.Mesh(new THREE.TorusGeometry(.95,.09,16,64),new THREE.MeshStandardMaterial({color:0x04080f,metalness:.7,roughness:.4}));wheel.add(rim);
+  const rl=new THREE.Mesh(new THREE.TorusGeometry(.95,.012,8,64),mats.glow());rl.position.z=.1;wheel.add(rl);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.12,32),dm);hub.rotation.x=Math.PI/2;wheel.add(hub);
+  const sp=new THREE.Mesh(new THREE.BoxGeometry(1.8,.14,.08),dm);wheel.add(sp);
+  wheel.position.set(-1.7,.15,.6);wheel.rotation.set(-.2,.3,0);grp.add(wheel);
+  // cluster screen
+  const cl=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.6),new THREE.MeshBasicMaterial({map:textTex((c,w,h)=>{c.fillStyle='#020716';c.fillRect(0,0,w,h);c.strokeStyle='#38b6ff';c.lineWidth=4;c.shadowColor='#38b6ff';c.shadowBlur=14;c.beginPath();c.arc(120,128,80,Math.PI*.8,Math.PI*2.2);c.stroke();c.beginPath();c.arc(392,128,80,Math.PI*.8,Math.PI*2.2);c.stroke();c.fillStyle='#fff';c.font='700 44px Space Grotesk,sans-serif';c.textAlign='center';c.fillText('Digital',256,110);c.fillStyle='#38b6ff';c.font='400 24px Inter,sans-serif';c.fillText('Cluster',256,150);},512,256)}));
+  cl.position.set(-1.7,-.12,-.4);cl.rotation.y=.12;grp.add(cl);
+  // center display
+  const cd=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.2),new THREE.MeshBasicMaterial({map:textTex((c,w,h)=>{c.fillStyle='#030a1c';c.fillRect(0,0,w,h);c.fillStyle='#1f6bff';c.fillRect(0,0,w,70);c.fillStyle='#fff';c.font='500 32px Inter,sans-serif';c.fillText('Rear camera  ·  Ready',24,46);
+    c.strokeStyle='#38b6ff';c.lineWidth=5;c.shadowColor='#38b6ff';c.shadowBlur=14;c.beginPath();c.moveTo(120,420);c.quadraticCurveTo(256,200,392,420);c.stroke();c.beginPath();c.moveTo(170,420);c.quadraticCurveTo(256,260,342,420);c.stroke();},512,300)}));
+  cd.position.set(.9,-.02,-.4);grp.add(cd);cd.add(edges(new THREE.BoxGeometry(2.2,1.2,.02),NEON,.8));
+  // hotspots
+  const hs=[];[[.9,.7,-.4],[-1.7,.62,-.4],[-.4,-.28,-.3],[2.4,-.35,-.4]].forEach((p,i)=>{
+    const h=new THREE.Mesh(new THREE.SphereGeometry(.06,12,12),mats.glow(ICE));h.position.set(...p);grp.add(h);
+    const r=new THREE.Mesh(new THREE.RingGeometry(.1,.12,28),mats.glow(NEON,.9));r.position.set(...p);grp.add(r);hs.push([h,r]);
+    const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...p),new THREE.Vector3(p[0],p[1]+.7,p[2])]),mats.line(NEON,.6));grp.add(ln);});
+  const p=particles(100,8);s.add(p);
+  return(t,m)=>{grp.rotation.y=m.x*.3+Math.sin(t*.35)*.12;grp.rotation.x=-m.y*.1;
+    strip.material.opacity=.7+.3*Math.sin(t*2);strip2.material.opacity=.15+.1*Math.sin(t*2);
+    hs.forEach(([h,r],i)=>{const o=(t*.8+i*.25)%1;r.scale.setScalar(1+o*2);r.material.opacity=.9*(1-o);r.lookAt(cam.position);});};
+};
+
+scenes.booking=(s,cam)=>{
+  cam.position.set(0,.2,7.2);lights(s);
+  const grp=new THREE.Group();s.add(grp);
+  // key fob body
+  const sh=new THREE.Shape();const w=1.5,h=2.6,r=.55;
+  sh.moveTo(-w+r,-h);sh.lineTo(w-r,-h);sh.quadraticCurveTo(w,-h,w,-h+r);sh.lineTo(w,h-r);sh.quadraticCurveTo(w,h,w-r,h);sh.lineTo(-w+r,h);sh.quadraticCurveTo(-w,h,-w,h-r);sh.lineTo(-w,-h+r);sh.quadraticCurveTo(-w,-h,-w+r,-h);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.35,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:2});
+  geo.translate(0,0,-.18);geo.scale(.55,.55,.55);
+  const body=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x0a1226,metalness:1,roughness:.22}));grp.add(body);
+  grp.add(edges(geo,NEON,.8));
+  // logo ring + buttons
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.02,10,64),mats.glow(ICE));ring.position.set(0,.85,.26);grp.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(.32,.015,10,64),mats.glow(NEON));ring2.position.set(0,.85,.26);grp.add(ring2);
+  const btns=[];[[-.5,-.35],[.5,-.35],[0,-1.05]].forEach(([x,y],i)=>{
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,32),mats.glow(i==2?ICE:BLUE,.85));b.rotation.x=Math.PI/2;b.position.set(x,y,.27);grp.add(b);btns.push(b);
+    const e=new THREE.Mesh(new THREE.TorusGeometry(.3,.015,8,40),mats.glow(NEON,.9));e.position.set(x,y,.29);grp.add(e);});
+  // pulse rings
+  const pulses=[];for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.RingGeometry(1.7,1.73,80),mats.glow(NEON,.5));p.position.z=-.3;s.add(p);pulses.push(p);}
+  floorGrid(s,-2.1,12);
+  const p=particles(160,10);s.add(p);
+  return(t,m)=>{grp.rotation.y=Math.sin(t*.5)*.5+m.x*.5;grp.rotation.x=-m.y*.2;grp.position.y=Math.sin(t*1.2)*.1;
+    btns.forEach((b,i)=>b.material.opacity=.55+.4*Math.sin(t*2.2+i*1.4));
+    ring.rotation.z=t*.5;ring2.rotation.z=-t*.8;
+    pulses.forEach((q,i)=>{const o=(t*.35+i/3)%1;q.scale.setScalar(.6+o*1.8);q.material.opacity=.5*(1-o);});p.rotation.y=t*.04;};
+};
+
+/* ---------- Hero: procedural black BMW M3 (G80 style) ---------- */
+scenes.m3=(s,cam)=>{
+  cam.position.set(4.6,1.7,6.6);cam.lookAt(0,.5,0);
+  s.fog=new THREE.FogExp2(0x000000,.03);
+  s.add(new THREE.AmbientLight(0x334466,1.4));
+  const k=new THREE.DirectionalLight(0x9ccfff,3.2);k.position.set(3,5,4);s.add(k);
+  const r=new THREE.PointLight(BLUE,80,20);r.position.set(-3,1.5,-2);s.add(r);
+  const car=new THREE.Group();s.add(car);
+  const paint=new THREE.MeshStandardMaterial({color:0x23272f,metalness:.6,roughness:.38});
+  const black=new THREE.MeshStandardMaterial({color:0x050608,metalness:.3,roughness:.5});
+  const glassM=new THREE.MeshStandardMaterial({color:0x07090d,metalness:.9,roughness:.08});
+  // body from side profile (x = length, y = height), extruded across the width
+  const pr=[[-2.4,.2],[-2.44,.66],[-2.25,.9],[-1.5,.95],[-1.2,.97],[.95,.97],[1.5,.9],[2.25,.7],[2.44,.5],[2.42,.22],[1.9,.16],[-2.0,.16]];
+  const sh=new THREE.Shape();pr.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));
+  const bg=new THREE.ExtrudeGeometry(sh,{depth:1.6,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:2});bg.translate(0,0,-.8);
+  const body=new THREE.Mesh(bg,paint);car.add(body);car.add(edges(bg,NEON,.55));
+  // greenhouse
+  const gp=[[-1.55,.95],[-.9,1.36],[.3,1.38],[1.05,.93]];
+  const gs=new THREE.Shape();gp.forEach(([x,y],i)=>i?gs.lineTo(x,y):gs.moveTo(x,y));
+  const gg=new THREE.ExtrudeGeometry(gs,{depth:1.34,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1});gg.translate(0,0,-.67);
+  car.add(new THREE.Mesh(gg,glassM));car.add(edges(gg,ICE,.5));
+  // hood power bulges
+  [-.3,.3].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.03,.34),paint);b.position.set(1.85,.84,z);b.rotation.z=-.14;car.add(b);const e=edges(b.geometry,NEON,.6);e.position.copy(b.position);e.rotation.copy(b.rotation);car.add(e);});
+  // kidney grilles: two tall ones, the signature
+  const kid=(z)=>{const ks=new THREE.Shape();const w=.17,h=.3,c=.07;
+    ks.moveTo(-w+.03,-h);ks.lineTo(w-.03,-h);ks.lineTo(w,-h+c);ks.lineTo(w,h-c);ks.quadraticCurveTo(w,h,w-.06,h);ks.lineTo(-w+.06,h);ks.quadraticCurveTo(-w,h,-w,h-c);ks.lineTo(-w,-h+c);ks.closePath();
+    const g=new THREE.ExtrudeGeometry(ks,{depth:.06,bevelEnabled:false});const m=new THREE.Mesh(g,black);
+    m.rotation.y=Math.PI/2;m.position.set(2.5,.42,z);car.add(m);
+    const l=edges(g,NEON,.95);l.rotation.y=Math.PI/2;l.position.copy(m.position);car.add(l);
+    for(let i=-2;i<=2;i++){const bar=new THREE.Mesh(new THREE.BoxGeometry(.02,.012,.26),mats.glow(NEON,.25));bar.position.set(2.56,.42+i*.1,z);bar.rotation.y=Math.PI/2;car.add(bar);}};
+  kid(-.2);kid(.2);
+  const rd=new THREE.Mesh(new THREE.TorusGeometry(.07,.012,8,24),mats.glow(ICE,.9));rd.rotation.y=Math.PI/2;rd.position.set(2.5,.78,0);car.add(rd);
+  // lower intake + splitter
+  const lo=new THREE.Mesh(new THREE.BoxGeometry(.06,.14,1.3),black);lo.position.set(2.45,.28,0);car.add(lo);
+  const sp=new THREE.Mesh(new THREE.BoxGeometry(.25,.02,1.6),mats.glow(NEON,.7));sp.position.set(2.45,.18,0);car.add(sp);
+  // slim angular headlights + DRL
+  [-1,1].forEach(sd=>{
+    const hl=new THREE.Mesh(new THREE.BoxGeometry(.05,.09,.46),mats.glow(0xdff3ff,.95));hl.position.set(2.48,.62,sd*.62);hl.rotation.x=sd*.18;car.add(hl);
+    const dr=new THREE.Mesh(new THREE.BoxGeometry(.05,.03,.3),mats.glow(NEON,.9));dr.position.set(2.48,.55,sd*.6);car.add(dr);
+    // tail light
+    const tl=new THREE.Mesh(new THREE.BoxGeometry(.04,.07,.5),mats.glow(0x1f6bff,.85));tl.position.set(-2.52,.74,sd*.55);car.add(tl);
+    // mirrors
+    const mr=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.12),paint);mr.position.set(.95,1.0,sd*.98);car.add(mr);
+  });
+  // wheels with glowing cyan rings
+  const wheels=[];
+  [[1.5,.98],[1.5,-.98],[-1.5,.98],[-1.5,-.98]].forEach(([x,z])=>{
+    const w=new THREE.Group();
+    const tire=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.3,28),black);tire.rotation.x=Math.PI/2;w.add(tire);
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.32,20),new THREE.MeshStandardMaterial({color:0x0a0b0e,metalness:.8,roughness:.3}));rim.rotation.x=Math.PI/2;w.add(rim);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,8,40),mats.glow(NEON,1));ring.position.z=Math.sign(z)*.16;w.add(ring);
+    for(let i=0;i<5;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.04,.26,.03),black);sp.rotation.z=i*Math.PI*2/5;sp.position.z=Math.sign(z)*.15;w.add(sp);}
+    w.position.set(x,.4,z);car.add(w);wheels.push(w);});
+  // spotlight pool on the floor
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');
+  const gr=cx.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(56,182,255,.75)');gr.addColorStop(.45,'rgba(31,107,255,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+  const pool=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  pool.rotation.x=-Math.PI/2;pool.position.y=.01;s.add(pool);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(3.3,3.33,90),mats.glow(NEON,.5));ring.rotation.x=-Math.PI/2;ring.position.y=.02;s.add(ring);
+  const pt=particles(mobile?60:140,12);s.add(pt);
+  car.rotation.y=-Math.PI/2+.08;
+  return(t,m)=>{
+    const wide=cam.aspect>1.05;
+    car.position.set(wide?2.3:0,0,wide?-.3:-.6);pool.position.x=car.position.x;ring.position.x=car.position.x;
+    car.rotation.y=-Math.PI/2+.08+Math.sin(t*.35)*.15+m.x*.3;
+    car.position.y=Math.sin(t*1.1)*.015;
+    wheels.forEach(w=>w.rotation.z=-t*1.5);
+    ring.scale.setScalar(1+Math.sin(t*1.2)*.03);pt.rotation.y=t*.03;};
+};
+
+/* ---------------- Runtime ---------------- */
+const mouse={x:0,y:0},target={x:0,y:0};
+addEventListener('pointermove',e=>{target.x=e.clientX/innerWidth*2-1;target.y=e.clientY/innerHeight*2-1;},{passive:true});
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const instances=[];
+const dpr=Math.min(devicePixelRatio||1,mobile?1.5:2);
+
+function initCanvas(canvas){
+  const build=scenes[canvas.dataset.scene];if(!build)return null;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(dpr);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x000000,.045);
+  const cam=new THREE.PerspectiveCamera(42,1,.1,100);
+  const update=build(scene,cam);
+  const inst={canvas,renderer,scene,cam,update,visible:false,t0:Math.random()*10};
+  const resize=()=>{const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
+    if(cam.aspect<1)cam.fov=42+ (1-cam.aspect)*30;else cam.fov=42;cam.updateProjectionMatrix();};
+  new ResizeObserver(resize).observe(canvas.parentElement);resize();
+  new IntersectionObserver(([e])=>{inst.visible=e.isIntersecting;},{threshold:0}).observe(canvas.parentElement);
+  // local hover/tilt for the card itself
+  canvas.parentElement.addEventListener('pointermove',e=>{const r=canvas.parentElement.getBoundingClientRect();inst.lx=(e.clientX-r.left)/r.width*2-1;inst.ly=(e.clientY-r.top)/r.height*2-1;});
+  canvas.parentElement.addEventListener('pointerleave',()=>{inst.lx=null;});
+  instances.push(inst);return inst;
+}
+window.initCanvas=initCanvas;window.instances=instances;
+document.querySelectorAll('canvas[data-scene]').forEach(initCanvas);
+
+const clock=new THREE.Clock();
+function frame(){
+  requestAnimationFrame(frame);
+  const t=clock.getElapsedTime();
+  mouse.x+=(target.x-mouse.x)*.05;mouse.y+=(target.y-mouse.y)*.05;
+  for(const i of instances){if(!i.visible)continue;
+    const m=i.lx!=null?{x:i.lx,y:i.ly}:mouse;
+    i.update(reduced?0:t+i.t0,m);
+    i.renderer.render(i.scene,i.cam);}
+}
+frame();
+
+/* ---------------- GSAP ---------------- */
+function startGSAP(){
+  if(!window.gsap||!window.ScrollTrigger){document.querySelectorAll('.reveal').forEach(e=>e.style.cssText='opacity:1;transform:none');document.querySelectorAll('.svc-hero h2 span i').forEach(e=>e.style.transform='none');return;}
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to('.svc-hero h2 span i',{y:0,duration:1.3,ease:'power4.out',stagger:.12,delay:.2});
+  gsap.from('.svc-hero p,.eyebrow',{opacity:0,y:24,duration:1,delay:.9,stagger:.15});
+  gsap.to('.svc-hero h2',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.svc-hero',start:'top top',end:'bottom top',scrub:true}});
+  document.querySelectorAll('.svc').forEach(sec=>{
+    const vis=sec.querySelector('.svc-visual');
+    gsap.fromTo(vis,{y:90,scale:.92,opacity:0},{y:0,scale:1,opacity:1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 70%'}});
+    gsap.to(vis,{yPercent:-6,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.to(sec.querySelector('.num'),{yPercent:-30,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.to(sec.querySelectorAll('.reveal'),{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:sec.querySelector('.svc-copy'),start:'top 78%'}});
+  });
+}
+if(document.readyState==='complete')startGSAP();else addEventListener('load',startGSAP);
+</script>
+<script>
+/* ================= LANGUAGE + BOOKING (edit here) ================= */
+const TRANSLATIONS={en:{"nav.services": "Services", "nav.book": "Book now", "hero.eyebrow": "BM GARAGE / Services", "h1": "Engineered", "h2": "Services.", "h3": "Unlimited", "h4": "Potential.", "hero.p": "Coding, diagnostics, CarPlay, maps, software and retrofits for BMW and MINI. We say what your car can do, and what it cannot, before we start.", "scroll": "SCROLL", "more":"Full details","explore": "Book this one", "note.l": "Bench note", "incl": "What you get", "coding.t": "BMW & MINI Coding", "coding.d": "Your car already has features switched off at the factory. We switch on the ones you want: lights, mirrors, the start-up screen, little things you notice every day. Nothing gets changed without a backup first.", "coding.n": "Usually about an hour. You wait with a coffee.", "coding.c0": "Lights", "coding.c1": "Mirrors", "coding.c2": "Start-up screen", "coding.c3": "Video in motion", "coding.i0": "Backup of your original settings", "coding.i1": "Lights, mirrors and comfort options", "coding.i2": "Start-up screen and display options", "coding.i3": "Everything tested before you drive off", "diagnostics.t": "Advanced Diagnostics", "diagnostics.d": "Warning light on and nobody can tell you why? We connect to every module, read what the car is actually saying, and show you the fault on screen. You leave knowing what is wrong and what it costs, before any part is touched.", "diagnostics.n": "We show you the fault on the screen. No guessing.", "diagnostics.c0": "Fault codes", "diagnostics.c1": "Live data", "diagnostics.c2": "Printed report", "diagnostics.i0": "Every control unit scanned", "diagnostics.i1": "Faults explained in plain words", "diagnostics.i2": "Live data checked while running", "diagnostics.i3": "Printed report to keep", "carplay.t": "Apple CarPlay Activation", "carplay.d": "Maps, music and calls from your iPhone on the car screen. Wired or wireless, depending on what your car supports. We check that first so you do not pay for something that cannot work.", "carplay.n": "Not every car can do wireless. We tell you straight.", "carplay.c0": "Wireless", "carplay.c1": "Wired", "carplay.c2": "Siri", "carplay.i0": "Check your system supports it", "carplay.i1": "Activation, wired or wireless", "carplay.i2": "Pairing with your iPhone", "carplay.i3": "Short test run", "navigation.t": "Navigation Updates", "navigation.d": "Old maps send you down roads that changed years ago. We load the current map for your region and drive a test route so you know it works before you leave.", "navigation.n": "Bring the car with a quarter tank. We drive the test route.", "navigation.c0": "Current maps", "navigation.c1": "Test route", "navigation.c2": "Your region", "navigation.i0": "Current map for your region", "navigation.i1": "Installed and activated", "navigation.i2": "Test route driven", "navigation.i3": "Old version noted, just in case", "software.t": "Software Programming", "software.d": "Some bugs only go away with a software update: a laggy screen, a module that drops out, a gearbox that hesitates. We flash it with the car on a stable power supply, because a dead battery mid-flash is how modules get ruined.", "software.n": "Longer job. We keep the car on charge the whole time.", "software.c0": "ECU flash", "software.c1": "Updates", "software.c2": "Checked after", "software.i0": "Right software version found first", "software.i1": "Flashed on stable power", "software.i2": "Checked before and after", "software.i3": "Faults cleared at the end", "retrofit.t": "Retrofit Solutions", "retrofit.d": "Rear camera, ambient light, a digital cluster: things your model never came with. We fit the part, run the wiring neat, and code it so the car treats it like it was built in.", "retrofit.n": "Send photos of your car first. We quote after we see them.", "retrofit.c0": "Cameras", "retrofit.c1": "Ambient light", "retrofit.c2": "Displays", "retrofit.i0": "Part matched to your exact model", "retrofit.i1": "Neat wiring, no loose ends", "retrofit.i2": "Coded to work like original", "retrofit.i3": "Final test of every function", "b.eyebrow": "Book a service", "b.title": "Pick a day.", "b.sub": "Tell us the car and what you want done. We reply on WhatsApp the same day to confirm.", "b.s1": "Your details", "b.s2": "Your car", "b.s3": "Services", "b.s4": "When", "b.name": "Full name", "b.phone": "WhatsApp number", "b.model": "Model", "b.year": "Year", "b.system": "Current system", "b.select": "Select", "b.notsure": "Not sure", "b.other": "Other", "b.date": "Preferred date", "b.time": "Preferred time", "b.t.m": "Morning", "b.t.a": "Afternoon", "b.t.e": "Evening", "b.notes": "Notes (optional)", "b.submit": "Send on WhatsApp", "b.err": "Please fill in your name, WhatsApp number and choose at least one service.", "b.nodest": "Booking is not connected yet. Your request is shown below so nothing is lost.", "b.sent": "Opening WhatsApp with your request…", "b.msg.h": "Booking request - BM GARAGE", "b.msg.name": "Name", "b.msg.phone": "Phone", "b.msg.car": "Car", "b.msg.sys": "System", "b.msg.svc": "Services", "b.msg.date": "Date", "b.msg.time": "Time", "b.msg.notes": "Notes", "b.ph.name": "e.g. Ahmed Hassan", "b.ph.model": "e.g. BMW 320i F30, MINI Cooper"},ar:{"nav.services": "الخدمات", "nav.book": "احجز الآن", "hero.eyebrow": "BM GARAGE / الخدمات", "h1": "خدمات", "h2": "هندسية.", "h3": "إمكانات", "h4": "بلا حدود.", "hero.p": "كودينج وتشخيص وكاربلاي وخرائط وسوفت وير وتطوير لـ BMW و MINI. بنقولك عربيتك تقدر تعمل إيه ومتقدرش، قبل ما نبدأ.", "scroll": "انزل تحت", "more":"التفاصيل كاملة","explore": "احجز الخدمة دي", "note.l": "ملاحظة من الورشة", "incl": "هتاخد إيه", "coding.t": "برمجة وكودينج BMW و MINI", "coding.d": "سيارتك فيها مزايا مقفولة من المصنع. إحنا نفتح اللي تحبها: الإضاءة والمرايات وشاشة التشغيل وحاجات صغيرة هتلاحظها كل يوم. ومفيش حاجة بتتغير قبل ما ناخد نسخة احتياطية.", "coding.n": "غالبًا حوالي ساعة. بتستنى وانت بتشرب قهوة.", "coding.c0": "الإضاءة", "coding.c1": "المرايات", "coding.c2": "شاشة التشغيل", "coding.c3": "الفيديو أثناء الحركة", "coding.i0": "نسخة احتياطية من إعداداتك الأصلية", "coding.i1": "الإضاءة والمرايات وخيارات الراحة", "coding.i2": "شاشة التشغيل وخيارات العرض", "coding.i3": "كل حاجة بتتجرب قبل ما تمشي", "diagnostics.t": "التشخيص المتقدم", "diagnostics.d": "لمبة العطل منورة ومحدش عارف السبب؟ بنوصل على كل الوحدات ونقرأ اللي العربية بتقوله فعلًا، ونوريك العطل على الشاشة. تمشي وانت عارف المشكلة إيه وهتكلف كام، قبل ما نلمس أي قطعة.", "diagnostics.n": "بنوريك العطل على الشاشة. من غير تخمين.", "diagnostics.c0": "أكواد الأعطال", "diagnostics.c1": "البيانات الحية", "diagnostics.c2": "تقرير مطبوع", "diagnostics.i0": "فحص كل وحدات التحكم", "diagnostics.i1": "شرح الأعطال بكلام بسيط", "diagnostics.i2": "قراءة البيانات الحية أثناء التشغيل", "diagnostics.i3": "تقرير مطبوع تحتفظ بيه", "carplay.t": "تفعيل Apple CarPlay", "carplay.d": "الخرائط والموسيقى والمكالمات من الآيفون على شاشة العربية. بالسلك أو لاسلكي حسب اللي عربيتك تدعمه. بنتأكد الأول عشان متدفعش في حاجة مش هتشتغل.", "carplay.n": "مش كل العربيات تدعم اللاسلكي. بنقولك الحقيقة من الأول.", "carplay.c0": "لاسلكي", "carplay.c1": "بالسلك", "carplay.c2": "Siri", "carplay.i0": "نتأكد إن نظامك يدعمه", "carplay.i1": "التفعيل، بالسلك أو لاسلكي", "carplay.i2": "ربطه بالآيفون", "carplay.i3": "تجربة قصيرة", "navigation.t": "تحديث الخرائط", "navigation.d": "الخرائط القديمة بتودّيك في طرق اتغيرت من سنين. بنركّب خريطة منطقتك الحالية ونجرّب مسار فعلي عشان تتأكد إنها شغالة قبل ما تمشي.", "navigation.n": "هات العربية وفيها ربع خزان. هنجرّب المسار بالسواقة.", "navigation.c0": "خرائط حديثة", "navigation.c1": "مسار تجريبي", "navigation.c2": "منطقتك", "navigation.i0": "خريطة حديثة لمنطقتك", "navigation.i1": "تركيب وتفعيل", "navigation.i2": "مسار تجريبي بالسواقة", "navigation.i3": "نسجّل النسخة القديمة احتياطي", "software.t": "برمجة السوفت وير", "software.d": "في أعطال مبتتحلش غير بتحديث السوفت وير: شاشة بطيئة، أو وحدة بتفصل، أو فتيس متردد. بنعمل الفلاش والعربية على مصدر كهرباء ثابت، لأن البطارية لو وقعت في نص الفلاش بتبوّظ الوحدة.", "software.n": "شغلانة أطول. العربية بتفضل على الشاحن طول الوقت.", "software.c0": "فلاش ECU", "software.c1": "تحديثات", "software.c2": "فحص بعد البرمجة", "software.i0": "نحدد النسخة المناسبة الأول", "software.i1": "فلاش على كهرباء ثابتة", "software.i2": "فحص قبل وبعد", "software.i3": "مسح الأعطال في الآخر", "retrofit.t": "حلول التطوير (Retrofit)", "retrofit.d": "كاميرا خلفية، إضاءة داخلية، عدادات ديجيتال: حاجات موديلك مجاش بيها. بنركّب القطعة ونرتب الوصلات ونبرمجها عشان العربية تتعامل معاها كأنها من المصنع.", "retrofit.n": "ابعت صور عربيتك الأول. بنسعّر بعد ما نشوفها.", "retrofit.c0": "كاميرات", "retrofit.c1": "إضاءة داخلية", "retrofit.c2": "شاشات", "retrofit.i0": "القطعة مناسبة لموديلك بالظبط", "retrofit.i1": "توصيلات مرتبة من غير أسلاك سايبة", "retrofit.i2": "برمجة لتشتغل زي الأصلي", "retrofit.i3": "اختبار نهائي لكل وظيفة", "b.eyebrow": "احجز خدمة", "b.title": "اختار يوم.", "b.sub": "قولنا العربية وعايز تعمل إيه. بنرد على واتساب في نفس اليوم نأكد الميعاد.", "b.s1": "بياناتك", "b.s2": "سيارتك", "b.s3": "الخدمات", "b.s4": "الموعد", "b.name": "الاسم بالكامل", "b.phone": "رقم واتساب", "b.model": "الموديل", "b.year": "السنة", "b.system": "النظام الحالي", "b.select": "اختر", "b.notsure": "لا أعرف", "b.other": "أخرى", "b.date": "التاريخ المفضل", "b.time": "الوقت المفضل", "b.t.m": "صباحًا", "b.t.a": "بعد الظهر", "b.t.e": "مساءً", "b.notes": "ملاحظات (اختياري)", "b.submit": "ابعت على واتساب", "b.err": "من فضلك اكتب الاسم ورقم واتساب واختر خدمة واحدة على الأقل.", "b.nodest": "الحجز غير مربوط بعد. طلبك معروض بالأسفل حتى لا يضيع.", "b.sent": "جارٍ فتح واتساب بطلبك…", "b.msg.h": "طلب حجز - BM GARAGE", "b.msg.name": "الاسم", "b.msg.phone": "الهاتف", "b.msg.car": "السيارة", "b.msg.sys": "النظام", "b.msg.svc": "الخدمات", "b.msg.date": "التاريخ", "b.msg.time": "الوقت", "b.msg.notes": "ملاحظات", "b.ph.name": "مثال: أحمد حسن", "b.ph.model": "مثال: BMW 320i F30"}};
+
+/* >>> BOOKING DESTINATION: fill in at least one. <<<
+   whatsapp: full number with country code, digits only, e.g. '201001234567'
+   email:    e.g. 'bookings@yourgarage.com'
+   If both are empty, the form shows the request on screen instead of sending it. */
+const BOOKING_CONFIG={whatsapp:'201000000000',email:''};
+
+(function(){
+  const root=document.documentElement;
+  let lang='en';
+  const t=k=>(TRANSLATIONS[lang]&&TRANSLATIONS[lang][k])||TRANSLATIONS.en[k]||k;
+  function apply(l){
+    lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const v=TRANSLATIONS[l][el.dataset.i18n];if(v!=null)el.textContent=v;});
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=TRANSLATIONS[l][el.dataset.i18nPh];if(v!=null)el.placeholder=v;});
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    document.title=l==='ar'?'BM GARAGE | خدمات هندسية':'BM GARAGE | Engineered Services';
+    try{localStorage.setItem('bmg-lang',l)}catch(e){}
+    if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),60);if(window.renderDetail)renderDetail();
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+  let saved=null;try{saved=localStorage.getItem('bmg-lang')}catch(e){}
+  apply(saved||((navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en'));
+
+  // Explore Service -> booking with that service preselected
+  document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',()=>{
+    const cb=document.querySelector('#bkForm input[name=svc][value="'+a.dataset.book+'"]');if(cb)cb.checked=true;}));
+
+  const form=document.getElementById('bkForm'),status=document.getElementById('bkStatus'),prev=document.getElementById('bkPreview');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=new FormData(form),name=(f.get('name')||'').trim(),phone=(f.get('phone')||'').trim();
+    const svcs=[...form.querySelectorAll('input[name=svc]:checked')].map(c=>lang==='ar'?c.dataset.nameAr:c.dataset.nameEn);
+    status.className='bk-status';prev.hidden=true;
+    if(!name||!phone||!svcs.length){status.textContent=t('b.err');status.classList.add('err');return;}
+    const timeMap={m:t('b.t.m'),a:t('b.t.a'),e:t('b.t.e')};
+    const car=[f.get('model'),f.get('year')].filter(Boolean).join(' ');
+    const lines=[t('b.msg.h'),'',
+      t('b.msg.name')+': '+name,t('b.msg.phone')+': '+phone,
+      car&&t('b.msg.car')+': '+car,f.get('system')&&t('b.msg.sys')+': '+f.get('system'),
+      t('b.msg.svc')+': '+svcs.join(', '),
+      f.get('date')&&t('b.msg.date')+': '+f.get('date'),f.get('time')&&t('b.msg.time')+': '+timeMap[f.get('time')],
+      (f.get('notes')||'').trim()&&t('b.msg.notes')+': '+f.get('notes').trim()].filter(x=>x!==''&&x!==false&&x!=null);
+    const text=lines.join('\n');
+    const wa=(BOOKING_CONFIG.whatsapp||'').replace(/\D/g,'');
+    if(wa){status.textContent=t('b.sent');window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(text),'_blank','noopener');}
+    else if(BOOKING_CONFIG.email){status.textContent=t('b.sent');location.href='mailto:'+BOOKING_CONFIG.email+'?subject='+encodeURIComponent(t('b.msg.h'))+'&body='+encodeURIComponent(text);}
+    else{status.textContent=t('b.nodest');prev.textContent=text;prev.hidden=false;}
+  });
+})();
+
+</script>
+<script>
+/* ================= SERVICE DETAIL PAGES (edit here) =================
+   One entry per service. Each has en + ar: what, how, steps[], benefits[], faq[[q,a],...].
+   models is a plain list shared by both languages. Placeholder content: replace with the garage's real details. */
+const DETAILS={
+coding:{models:['BMW F-series (F20 to F40)','BMW G-series (G20, G30, G01, G05...)','MINI F54, F55, F56, F60','Others on request, send us the VIN'],
+ en:{what:"Every BMW and MINI leaves the factory with features that are switched off for your market. Coding changes those settings in the car's control units. It is the same menu the dealer uses, just opened up.",
+  how:"We connect to the car, read the current settings and save a full backup. Then we change only the options you picked, one module at a time, and test each one before moving on.",
+  steps:["Tell us your model and what you want changed","We read the car and save a backup of the original settings","We code the options and test each one","You get a list of what changed, and how to undo it"],
+  benefits:["Features you already paid for, finally on","Backup of the original, so everything can go back","No parts, no drilling, no wiring","Done in about an hour for most jobs"],
+  faq:[["Can coding void my warranty?","It depends on the option and your warranty terms. We tell you before we change anything, and you decide."],["Can it be undone?","Yes. We keep a backup of your original settings and can restore it."],["Is it safe?","We only touch options that exist in the car's own menu. Nothing is forced past what the module supports."]]},
+ ar:{what:"كل BMW وMINI بتخرج من المصنع ومعاها مزايا مقفولة حسب السوق. الكودينج بيغيّر الإعدادات دي جوه وحدات التحكم. هي نفس القائمة اللي الوكيل بيستخدمها، بس مفتوحة.",
+  how:"بنوصّل على العربية ونقرأ الإعدادات الحالية ونحفظ نسخة كاملة. بعدين نغيّر بس الخيارات اللي اخترتها، وحدة وحدة، ونجرّب كل واحدة قبل ما نكمل.",
+  steps:["قولنا موديل عربيتك وعايز تغيّر إيه","بنقرأ العربية ونحفظ نسخة من الإعدادات الأصلية","بنكوّد الخيارات ونجرّب كل واحد","بتاخد قائمة باللي اتغيّر وإزاي ترجّعه"],
+  benefits:["مزايا دفعت تمنها وأخيرًا شغالة","نسخة أصلية محفوظة، فكل حاجة تترجع","من غير قطع ولا تخريم ولا أسلاك","غالبًا بتخلص في حوالي ساعة"],
+  faq:[["هل الكودينج بيلغي الضمان؟","حسب الخيار وشروط الضمان بتاعك. بنقولك قبل ما نغيّر أي حاجة، والقرار ليك."],["أقدر أرجّعه؟","أيوه. بنحتفظ بنسخة من إعداداتك الأصلية وبنقدر نرجّعها."],["هل هو آمن؟","بنلمس بس الخيارات الموجودة في قائمة العربية نفسها. مفيش حاجة بتتفرض فوق اللي الوحدة بتدعمه."]]}},
+diagnostics:{models:['All BMW and MINI from about 2008','Petrol and diesel','Hybrid and electric (basic scan)','Older models, ask us first'],
+ en:{what:"A diagnostic scan reads every control unit in the car, not only the engine. Most warning lights have a simple cause that is easy to find once you read the right module.",
+  how:"We plug in the scanner, read all modules, and look at the live data while the car runs. We write the faults down in plain words and tell you which ones matter.",
+  steps:["Plug in and read every control unit","Check live data with the engine running","Explain each fault and what causes it","Give you a printed report and a price for the fix"],
+  benefits:["You know the real problem before paying for parts","Old and false faults get cleared","A report you can take to any workshop","Often finds a cheap fix for an expensive-looking problem"],
+  faq:[["Will you fix it too?","If you want. The scan is separate, and you can take the report anywhere."],["How long does it take?","A full scan is usually under an hour."],["Do you clear the lights?","Yes, after we explain the cause. If the cause is still there, the light comes back."]]},
+ ar:{what:"الفحص بيقرأ كل وحدات التحكم في العربية مش المحرك بس. أغلب لمبات العطل سببها بسيط وسهل تلاقيه لما تقرأ الوحدة الصح.",
+  how:"بنوصّل الجهاز ونقرأ كل الوحدات ونشوف البيانات الحية والعربية شغالة. بنكتب الأعطال بكلام بسيط ونقولك أنهي فيهم مهم.",
+  steps:["نوصّل ونقرأ كل وحدة تحكم","نفحص البيانات الحية والمحرك شغال","نشرح كل عطل وإيه سببه","نديك تقرير مطبوع وسعر الإصلاح"],
+  benefits:["تعرف المشكلة الحقيقية قبل ما تدفع في قطع","الأعطال القديمة والكاذبة بتتمسح","تقرير تقدر تاخده لأي ورشة","كتير بنلاقي حل رخيص لمشكلة شكلها غالي"],
+  faq:[["هتصلحوها كمان؟","لو عايز. الفحص منفصل وتقدر تاخد التقرير لأي مكان."],["بياخد قد إيه؟","الفحص الكامل غالبًا أقل من ساعة."],["بتمسحوا اللمبات؟","أيوه، بعد ما نشرح السبب. ولو السبب لسه موجود اللمبة هترجع."]]}},
+carplay:{models:['Cars with iDrive 6 or newer, usually','Some NBT EVO cars (check needed)','Wireless needs supported hardware','We confirm by VIN before any work'],
+ en:{what:"CarPlay shows your iPhone's maps, music, calls and messages on the car screen. Many BMW and MINI cars have it switched off, or only wired. Activation turns it on.",
+  how:"First we check that your car's hardware supports it. If it does, we activate it and pair your phone. If it cannot do wireless, we say so and offer the wired version.",
+  steps:["Send us your VIN or bring the car","We check what your system supports","Activate and pair your iPhone","Test a call, a map and music before you leave"],
+  benefits:["Your own maps and music on the big screen","Calls and messages without touching the phone","Siri works through the car","No subscription needed after activation"],
+  faq:[["Is wireless always possible?","No. It depends on the car's hardware. We check first and tell you."],["Does it work with Android?","This service is for iPhone CarPlay only."],["Can it break something?","We activate through the car's own settings. The original state is saved."]]},
+ ar:{what:"كاربلاي بيعرض خرائط الآيفون والموسيقى والمكالمات والرسايل على شاشة العربية. كتير من BMW وMINI بتبقى مقفولة أو بالسلك بس. التفعيل بيفتحها.",
+  how:"الأول بنتأكد إن هاردوير عربيتك يدعمها. لو يدعم بنفعّله وبنربط تليفونك. ولو مش بيدعم اللاسلكي بنقولك ونعرض النسخة بالسلك.",
+  steps:["ابعت الشاسيه أو هات العربية","بنفحص نظامك يدعم إيه","بنفعّل ونربط الآيفون","بنجرّب مكالمة وخريطة وموسيقى قبل ما تمشي"],
+  benefits:["خرائطك وموسيقاك على الشاشة الكبيرة","مكالمات ورسايل من غير ما تمسك التليفون","سيري شغال من العربية","من غير اشتراك بعد التفعيل"],
+  faq:[["اللاسلكي ممكن دايمًا؟","لا. بيعتمد على هاردوير العربية. بنفحص الأول ونقولك."],["بيشتغل مع الأندرويد؟","الخدمة دي كاربلاي للآيفون بس."],["ممكن يبوّظ حاجة؟","بنفعّله من إعدادات العربية نفسها، والحالة الأصلية بتتحفظ."]]}},
+navigation:{models:['Cars with factory navigation','Maps depend on your region','Older NBT and newer iDrive both supported','Check your map version on the screen first'],
+ en:{what:"Navigation maps go out of date. New roads, changed junctions and closed bridges are missing, and the car sends you the wrong way. A map update installs the current data for your region.",
+  how:"We find the right map package for your car and region, load it, and activate it. Then we drive a short test route to check that it works.",
+  steps:["Check your current map version","Pick the right map for your region","Install and activate it","Drive a test route to confirm"],
+  benefits:["Current roads and junctions","Correct speed limits and points of interest","Less time lost on closed or changed roads","Tested on the road before you pay"],
+  faq:[["How often should I update?","Once a year is plenty for most people."],["Will I lose my saved places?","We back up your saved destinations first and put them back."],["How long does it take?","Usually one to two hours, mostly loading time."]]},
+ ar:{what:"خرائط الملاحة بتقدم. طرق جديدة وتقاطعات اتغيرت وكباري اتقفلت مش موجودة، والعربية بتودّيك الطريق الغلط. تحديث الخريطة بيركّب بيانات منطقتك الحالية.",
+  how:"بنلاقي حزمة الخريطة المناسبة لعربيتك ومنطقتك، ونحمّلها ونفعّلها. بعدين نجرّب مسار قصير بالسواقة نتأكد إنها شغالة.",
+  steps:["نشوف نسخة الخريطة الحالية","نختار الخريطة الصح لمنطقتك","نركّب ونفعّل","نجرّب مسار بالسواقة للتأكيد"],
+  benefits:["طرق وتقاطعات حديثة","حدود سرعة ونقاط اهتمام صح","وقت أقل بيضيع في طرق اتقفلت أو اتغيرت","متجرّبة على الطريق قبل ما تدفع"],
+  faq:[["أحدّث كل قد إيه؟","مرة في السنة كفاية لأغلب الناس."],["هخسر الأماكن المحفوظة؟","بنحفظ وجهاتك المحفوظة الأول وبنرجّعها."],["بياخد قد إيه؟","غالبًا من ساعة لساعتين، أغلبها وقت تحميل."]]}},
+software:{models:['BMW and MINI with updatable control units','Engine, gearbox and body modules','Newer cars often have more updates','We check your software level first'],
+ en:{what:"Control units run software, and the factory releases fixes for it. A slow screen, a module that drops out or a gearbox that hesitates can be a software problem, not a broken part.",
+  how:"We find the newest correct version for your car. The car goes on a stable power supply, then we flash the module and check it before and after.",
+  steps:["Read the current software levels","Find the right update for your car","Flash on a stable power supply","Check the module and clear the faults"],
+  benefits:["Known bugs fixed","Smoother screen and gearbox behaviour","Modules kept up to date","No parts replaced if it is only software"],
+  faq:[["Is flashing risky?","It can be if the power drops. That is why we use a stable supply the whole time."],["Will I lose my settings?","We save your coding first and restore it after if needed."],["How long?","From about an hour to half a day, depending on the module."]]},
+ ar:{what:"وحدات التحكم بتشتغل بسوفت وير، والمصنع بيطلّع إصلاحات ليه. شاشة بطيئة أو وحدة بتفصل أو فتيس متردد ممكن تبقى مشكلة سوفت وير مش قطعة بايظة.",
+  how:"بنلاقي أحدث نسخة صح لعربيتك. العربية بتتحط على مصدر كهرباء ثابت، وبعدين نعمل فلاش للوحدة ونفحصها قبل وبعد.",
+  steps:["نقرأ مستويات السوفت وير الحالية","نلاقي التحديث المناسب لعربيتك","نعمل الفلاش على كهرباء ثابتة","نفحص الوحدة ونمسح الأعطال"],
+  benefits:["أعطال معروفة بتتصلح","شاشة وفتيس أنعم","وحدات محدثة","من غير تغيير قطع لو المشكلة سوفت وير بس"],
+  faq:[["الفلاش فيه خطر؟","ممكن لو الكهرباء وقعت. عشان كده بنستخدم مصدر ثابت طول الوقت."],["هخسر إعداداتي؟","بنحفظ الكودينج بتاعك الأول ونرجّعه بعد لو لزم."],["بياخد قد إيه؟","من حوالي ساعة لنص يوم حسب الوحدة."]]}},
+retrofit:{models:['Rear and surround cameras','Ambient light packages','Digital instrument cluster','Parts depend on your exact model and options'],
+ en:{what:"Retrofit means adding something your car was not sold with, like a camera, ambient light or a digital cluster. The part is fitted and then coded so the car accepts it as original.",
+  how:"We match the part to your exact car, fit it with tidy wiring, and code it. At the end we test every function and show you how it works.",
+  steps:["Send photos and your VIN","We confirm the part fits and quote it","Fit, wire and code the part","Test every function and hand it over"],
+  benefits:["Newer-car features on your car","Looks and works like factory fitted","Neat wiring, nothing hanging loose","Honest answer if your car cannot take it"],
+  faq:[["Can every car take every part?","No. Some need extra hardware. We check before quoting."],["Is the part included in the price?","We quote the part and labour separately so you can see both."],["How long does it take?","From a few hours to two days, depending on the part."]]},
+ ar:{what:"الريتروفيت يعني تضيف حاجة عربيتك مجاتش بيها، زي كاميرا أو إضاءة داخلية أو عدادات ديجيتال. القطعة بتتركّب وبعدين بتتبرمج عشان العربية تقبلها كأنها أصلية.",
+  how:"بنظبط القطعة على عربيتك بالظبط ونركّبها بتوصيلات مرتبة ونبرمجها. في الآخر نجرّب كل وظيفة ونوريك بتشتغل إزاي.",
+  steps:["ابعت صور والشاسيه","نأكد إن القطعة مناسبة ونسعّرها","نركّب ونوصّل ونبرمج","نجرّب كل وظيفة ونسلّمك العربية"],
+  benefits:["مزايا عربيات أحدث على عربيتك","شكلها وشغلها زي الأصلي","توصيلات مرتبة ومفيش حاجة سايبة","جواب صريح لو عربيتك مش بتقبلها"],
+  faq:[["كل عربية تقبل أي قطعة؟","لا. بعضها محتاج هاردوير زيادة. بنفحص قبل ما نسعّر."],["القطعة داخلة في السعر؟","بنسعّر القطعة والمصنعية منفصلين عشان تشوف الاتنين."],["بياخد قد إيه؟","من كام ساعة ليومين حسب القطعة."]]}}
+};
+const DT={en:{back:'All services',what:'What it is',how:'How it works',steps:'Steps',ben:'Why bother',models:'Works on',faq:'Questions',cta:'Book this service',ctaP:'Tell us your car and we will reply the same day.'},
+ ar:{back:'كل الخدمات',what:'يعني إيه',how:'بتشتغل إزاي',steps:'الخطوات',ben:'ليه تعملها',models:'بتشتغل على',faq:'أسئلة',cta:'احجز الخدمة دي',ctaP:'قولنا عربيتك وهنرد عليك في نفس اليوم.'}};
+
+(function(){
+  const box=document.getElementById('detail');let cur=null,inst=null;
+  const NAMES={"coding": {"en": "BMW & MINI Coding", "ar": "برمجة وكودينج BMW و MINI"}, "diagnostics": {"en": "Advanced Diagnostics", "ar": "التشخيص المتقدم"}, "carplay": {"en": "Apple CarPlay Activation", "ar": "تفعيل Apple CarPlay"}, "navigation": {"en": "Navigation Updates", "ar": "تحديث الخرائط"}, "software": {"en": "Software Programming", "ar": "برمجة السوفت وير"}, "retrofit": {"en": "Retrofit Solutions", "ar": "حلول التطوير (Retrofit)"}};
+  const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function lg(){return document.documentElement.lang==='ar'?'ar':'en'}
+  window.renderDetail=function(){
+    if(!cur)return;const l=lg(),D=DETAILS[cur],c=D[l],T=DT[l],nm=NAMES[cur][l];
+    const hadCanvas=box.querySelector('canvas');
+    box.innerHTML=`<div class="dt-in"><button class="dt-back" type="button" id="dtBack"><span class="arr">←</span>${T.back}</button>
+    <div class="dt-head"><div><div class="eyebrow">BM GARAGE / ${esc(nm)}</div><h1>${esc(nm)}</h1><p>${esc(c.what)}</p></div><div class="dt-vis"><canvas data-scene="${cur}"></canvas></div></div>
+    <section class="dt-sec"><h2>${T.how}</h2><p class="txt">${esc(c.how)}</p></section>
+    <section class="dt-sec"><h2>${T.steps}</h2><ol class="dt-steps">${c.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
+    <section class="dt-sec"><h2>${T.ben}</h2><ul class="dt-ben">${c.benefits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+    <section class="dt-sec"><h2>${T.models}</h2><div class="dt-models">${D.models.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>
+    <section class="dt-sec dt-faq"><h2>${T.faq}</h2>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+    <div class="dt-cta"><div><h3>${T.cta}</h3><p>${T.ctaP}</p></div><a href="#booking" id="dtBook">${T.cta}<span class="arr">→</span></a></div></div>`;
+    box.querySelector('#dtBack').onclick=()=>{location.hash='#services'};
+    box.querySelector('#dtBook').onclick=e=>{e.preventDefault();const k=cur;close();setTimeout(()=>{const cb=document.querySelector('#bkForm input[name=svc][value="'+k+'"]');if(cb)cb.checked=true;document.getElementById('booking').scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#booking');},50);};
+    if(inst){const i=instances.indexOf(inst);if(i>-1)instances.splice(i,1);try{inst.renderer.dispose();inst.renderer.forceContextLoss()}catch(e){}inst=null;}
+    inst=initCanvas(box.querySelector('canvas'));
+  };
+  function open(k){cur=k;box.classList.add('on');document.body.style.overflow='hidden';box.scrollTop=0;renderDetail();}
+  function close(){cur=null;box.classList.remove('on');document.body.style.overflow='';box.innerHTML='';if(inst){const i=instances.indexOf(inst);if(i>-1)instances.splice(i,1);try{inst.renderer.dispose();inst.renderer.forceContextLoss()}catch(e){}inst=null;}}
+  function route(){const m=location.hash.match(/^#\/s\/(\w+)$/);if(m&&DETAILS[m[1]])open(m[1]);else if(cur)close();}
+  addEventListener('hashchange',route);(function w(){if(window.initCanvas)route();else setTimeout(w,100)})();
+})();
+
+</script>
+</body>
+</html>
