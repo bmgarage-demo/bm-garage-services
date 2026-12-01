@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BM GARAGE | BMW &amp; MINI coding, diagnostics, CarPlay</title>
+<meta name="description" content="BMW and MINI coding, diagnostics, CarPlay activation, navigation updates, software programming and retrofits.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"}}</script>
+<style>
+:root{--bg:#050608;--p1:#0b0d11;--p2:#10131a;--line:#1c212b;--tx:#eef1f6;--mu:#99a1b2;--bl:#1f7bff;--bl2:#4ea0ff;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--tx);font-family:'Barlow','Cairo',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[dir=rtl] body,[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea,[dir=rtl] button{font-family:'Cairo','Barlow',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;font-weight:600;color:#c4cad6}
+.top .wrap{display:flex;justify-content:space-between;padding-top:11px;padding-bottom:11px}
+.top span:last-child{color:var(--mu)}
+header{position:sticky;top:0;z-index:50;background:rgba(5,6,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.02em}
+.logo svg{width:34px;height:34px}.logo em{font-style:normal;color:var(--bl2)}
+.logo small{font-size:11px;letter-spacing:.2em;color:var(--mu);font-weight:600;border-inline-start:1px solid var(--line);padding-inline-start:12px;margin-inline-start:2px}
+nav{display:flex;gap:26px;margin-inline:auto;font-size:15px;font-weight:500;color:#d5dae4;align-items:center}
+nav a:hover{color:var(--bl2)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9px;font-weight:700;font-size:15px;border:1px solid var(--bl);background:var(--bl);color:#fff;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{background:#3a8dff;box-shadow:0 0 28px rgba(31,123,255,.45)}
+.btn.o{background:transparent;border-color:#3a4252}.btn.o:hover{border-color:var(--bl2);box-shadow:none;background:rgba(31,123,255,.08)}
+.lang{border:1px solid #3a4252;background:transparent;color:#fff;padding:10px 16px;border-radius:6px;cursor:pointer;font-size:14px;font-family:'Cairo',sans-serif}
+.lang:hover{border-color:var(--bl2)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 45%,rgba(31,123,255,.22),transparent 70%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;mask-image:linear-gradient(#000 60%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;min-height:640px;padding-top:50px;padding-bottom:50px}
+.eb{font-size:12px;letter-spacing:.22em;font-weight:700;color:#cfd5e1;display:flex;align-items:center;gap:10px}
+.eb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bl);box-shadow:0 0 12px var(--bl)}
+h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;font-weight:800;letter-spacing:-.025em;margin:26px 0 24px}
+h1 span{display:block}.hl{color:var(--bl)}
+[dir=rtl] h1{letter-spacing:0;line-height:1.15;font-size:clamp(40px,5.6vw,76px)}
+.lead{color:var(--mu);font-size:18px;max-width:520px}
+.ctas{display:flex;gap:14px;margin:32px 0 22px;flex-wrap:wrap}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pills span{font-size:12px;border:1px solid var(--line);background:rgba(16,19,26,.7);padding:6px 12px;border-radius:7px;color:#c4cad6}
+.pills span::before{content:"✓ ";color:var(--bl2)}
+.hero-car{position:relative;height:540px;touch-action:pan-y;cursor:grab}
+.hero-car canvas{width:100%!important;height:100%!important;display:block}
+.cap{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:var(--mu);letter-spacing:.1em;pointer-events:none}
+.hcard{position:absolute;right:0;top:12px;width:230px;background:rgba(11,13,17,.85);border:1px solid var(--line);border-top:2px solid var(--bl);padding:16px 18px;border-radius:4px;backdrop-filter:blur(6px);pointer-events:none}
+[dir=rtl] .hcard{right:auto;left:0}
+.hcard small{font-size:10px;letter-spacing:.2em;font-weight:700;color:var(--bl2)}.hcard b{display:block;font-size:20px;line-height:1.2;margin:4px 0}.hcard p{font-size:13px;color:var(--mu);line-height:1.5}
+.promo{margin:56px auto;max-width:1184px;border:1px solid rgba(31,123,255,.35);border-radius:var(--r);padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(100deg,rgba(31,123,255,.14),rgba(11,13,17,.9) 60%);flex-wrap:wrap}
+.promo .eb{margin-bottom:8px}.promo h2{font-size:clamp(26px,3.2vw,40px);line-height:1.15;margin-bottom:6px}.promo p{color:var(--mu);max-width:560px}
+.strip{border-block:1px solid var(--line);background:var(--p1)}.strip .wrap{display:flex;justify-content:space-between;align-items:center;height:70px;font-size:11px;letter-spacing:.16em;color:var(--mu);gap:20px}
+.strip b{font-size:21px;letter-spacing:.12em;color:#fff;margin-inline-end:40px;font-weight:800}
+section.s{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4.6vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+[dir=rtl] .sh h2{letter-spacing:0;line-height:1.2}
+.sh h2 span{display:block;color:var(--bl)}.sh p{color:var(--mu);max-width:340px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:var(--r);padding:30px;cursor:pointer;display:flex;flex-direction:column;gap:14px;min-height:260px;transition:.25s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--bl);transform:scaleX(0);transform-origin:left;transition:.3s}
+.card:hover,.card:focus-visible{border-color:rgba(31,123,255,.6);transform:translateY(-4px);box-shadow:0 18px 50px -20px rgba(31,123,255,.5);outline:none}
+.card:hover::after{transform:scaleX(1)}
+.ct{font-size:11px;letter-spacing:.16em;color:var(--bl2);font-weight:600}
+.ch{display:flex;align-items:center;gap:12px}.ch h3{font-size:22px;line-height:1.2}
+.ab{font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid var(--bl);color:var(--bl2);padding:4px 7px;border-radius:5px;background:rgba(31,123,255,.1)}
+.card p{color:var(--mu);font-size:15px;flex:1;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ex{font-weight:700;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.st{border-top:1px solid #3a4252;padding-top:24px}.st i{font-style:normal;color:var(--bl);font-size:13px;font-family:'JetBrains Mono',monospace}
+.st h3{font-size:21px;margin:22px 0 8px}.st p{color:var(--mu);font-size:15px}
+.work{background:var(--p1);border-block:1px solid var(--line)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kc{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--p2)}
+.kmock{border:1px solid var(--line);border-radius:10px;padding:18px;background:linear-gradient(145deg,#171b25,#0d1016);margin-bottom:24px}
+.kmock small{color:var(--bl2);font-family:'JetBrains Mono',monospace;font-size:11px}.kmock code{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;margin:10px 0 18px;color:#fff}
+.kmock u{display:block;height:3px;background:#2a303c;border-radius:2px;margin-top:8px;width:85%}.kmock u.b{background:var(--bl);width:55%}
+.kc h3{font-size:20px;margin-bottom:6px}.kc p{color:var(--mu);font-size:14px}
+.contact{background:radial-gradient(60% 90% at 0 0,rgba(31,123,255,.18),transparent 70%)}
+.cgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.cgrid .lead{margin-top:18px}
+.phone{margin-top:28px;font-size:26px;font-weight:600;direction:ltr;display:inline-block}
+form{display:grid;gap:16px;background:var(--p1);border:1px solid var(--line);padding:28px;border-radius:var(--r)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:13px;color:#c4cad6;display:grid;gap:7px}
+input,select,textarea{background:#0e1117;border:1px solid #232a36;color:#fff;padding:13px 14px;border-radius:9px;font-size:15px;font-family:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bl)}textarea{min-height:110px;resize:vertical}
+.err{color:#ff9a9a;font-size:14px;min-height:20px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--p1);margin-bottom:12px}
+summary{padding:20px 24px;font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--bl2);font-size:24px;line-height:1}details[open] summary::after{content:"−"}
+summary::-webkit-details-marker{display:none}details p{padding:0 24px 22px;color:var(--mu)}
+.faqw{max-width:860px}
+footer{border-top:1px solid var(--line);padding:46px 0;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;background:var(--bl);color:#fff;border-radius:40px;padding:13px 22px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(31,123,255,.45)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mb{background:var(--p1);border:1px solid rgba(31,123,255,.4);border-radius:18px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:36px;position:relative}
+.mb h3{font-size:32px;line-height:1.15;margin:8px 0 14px}.mb>p{color:#c4cad6}
+.x{position:absolute;top:16px;inset-inline-end:16px;background:transparent;border:1px solid #3a4252;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tg span{font-size:12px;border:1px solid var(--line);padding:5px 11px;border-radius:20px;color:var(--bl2);background:rgba(31,123,255,.08)}
+.nt{border-inline-start:2px solid var(--bl);padding:6px 14px;margin:6px 0 20px;color:var(--mu);font-size:14px}.nt b{color:#fff;margin-inline-end:6px}
+.mb h4{margin-bottom:8px}.mb ul{list-style:none;display:grid;gap:8px;margin-bottom:26px}.mb li{padding-inline-start:26px;position:relative;color:#d7dce6}.mb li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--bl2)}
+.rv{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:980px){nav{display:none}.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:34px}.hero-car{height:380px}.hcard{display:none}.grid3{grid-template-columns:1fr 1fr}.steps,.grid4{grid-template-columns:1fr 1fr}.cgrid{grid-template-columns:1fr}header .wrap{height:68px}header .btn{margin-inline-start:auto}}
+@media(max-width:620px){.wrap{padding:0 18px}.top span:last-child{display:none}.logo small{display:none}.grid3,.steps,.grid4,.row{grid-template-columns:1fr}.promo{margin:40px 18px;padding:26px}.strip .wrap span{display:none}section.s{padding:64px 0}.mb{padding:26px}header .btn{padding:10px 14px;font-size:14px}.hero-car{height:320px}h1{margin-top:20px}.fab span{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span data-i18n="top.l"></span><span data-i18n="top.r"></span></div></div>
+<header><div class="wrap">
+ <a class="logo" href="#home"><svg viewBox="0 0 40 40"><rect x="1.5" y="1.5" width="37" height="37" rx="8" fill="#0b0d11" stroke="#1f7bff" stroke-width="2"/><path d="M9 28V12h7.5c3.4 0 5 1.6 5 4 0 1.7-.9 3-2.6 3.6 2.1.5 3.2 2 3.2 4 0 2.8-2 4.4-5.6 4.4zm4-9.4h3.2c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6H13zm0 6h3.6c1.4 0 2.2-.6 2.2-1.8s-.8-1.8-2.2-1.8H13z" fill="#fff" transform="translate(-1 0) scale(.8) translate(2.5 3)"/><path d="M25 14l6 12" stroke="#4ea0ff" stroke-width="2.6" stroke-linecap="round"/></svg><span>BM <em>GARAGE</em></span><small>CODING</small></a>
+ <nav><a href="#services" data-i18n="nav.services"></a><a href="#process" data-i18n="nav.process"></a><a href="#checks" data-i18n="nav.checks"></a><a href="#faq" data-i18n="nav.faq"></a></nav>
+ <a class="btn" href="#request" data-i18n="nav.book"></a>
+ <button class="lang" id="lang" aria-label="Language">العربية</button>
+</div></header>
+
+<section class="hero" id="home"><div class="wrap">
+ <div>
+  <div class="eb" data-i18n="hero.eyebrow"></div>
+  <h1><span data-i18n="hl1"></span><span data-i18n="hl2"></span><span class="hl" data-i18n="hl3"></span></h1>
+  <p class="lead" data-i18n="hero.p"></p>
+  <div class="ctas"><a class="btn" href="#services" data-i18n="cta1"></a><a class="btn o" href="#request" data-i18n="cta2"></a></div>
+  <div class="pills"><span data-i18n="pill1"></span><span data-i18n="pill2"></span><span data-i18n="pill3"></span></div>
+ </div>
+ <div class="hero-car"><div class="hcard"><small data-i18n="card.eb"></small><b data-i18n="card.t"></b><p data-i18n="card.p"></p></div><div class="cap" data-i18n="drag"></div></div>
+</div></section>
+
+<div class="promo rv"><div><div class="eb" data-i18n="promo.eb"></div><h2 data-i18n="promo.t"></h2><p data-i18n="promo.p"></p></div><a class="btn" href="#request" data-i18n="promo.b"></a></div>
+<div class="strip"><div class="wrap"><div><b>BMW</b><b>MINI</b></div><span data-i18n="strip.r"></span></div></div>
+
+<section class="s" id="services"><div class="wrap">
+ <div class="sh rv"><div><div class="eb" data-i18n="s.eb"></div><h2><span style="color:var(--tx)" data-i18n="s.t1"></span><span data-i18n="s.t2"></span></h2></div><p data-i18n="s.p"></p></div>
+ <div class="grid3 rv"><article class="card" data-svc="coding" tabindex="0" role="button"><div class="ct" data-i18n="tag.coding"></div><div class="ch"><span class="ab" data-i18n="abbr.coding"></span><h3 data-i18n="coding.t"></h3></div><p data-i18n="coding.d"></p><span class="ex" data-i18n="explore2"></span></article><article class="card" data-svc="diagnostics" tabindex="0" role="button"><div class="ct" data-i18n="tag.diagnostics"></div><div class="ch"><span class="ab" data-i18n="abbr.diagnostics"></span><h3 data-i18n="diagnostics.t"></h3></div><p data-i18n="diagnostics.d"></p><span class="ex" data-i18n="explore2"></span></article><article class="card" data-svc="carplay" tabindex="0" role="button"><div class="ct" data-i18n="tag.carplay"></div><div class="ch"><span class="ab" data-i18n="abbr.carplay"></span><h3 data-i18n="carplay.t"></h3></div><p data-i18n="carplay.d"></p><span class="ex" data-i18n="explore2"></span></article><article class="card" data-svc="navigation" tabindex="0" role="button"><div class="ct" data-i18n="tag.navigation"></div><div class="ch"><span class="ab" data-i18n="abbr.navigation"></span><h3 data-i18n="navigation.t"></h3></div><p data-i18n="navigation.d"></p><span class="ex" data-i18n="explore2"></span></article><article class="card" data-svc="software" tabindex="0" role="button"><div class="ct" data-i18n="tag.software"></div><div class="ch"><span class="ab" data-i18n="abbr.software"></span><h3 data-i18n="software.t"></h3></div><p data-i18n="software.d"></p><span class="ex" data-i18n="explore2"></span></article><article class="card" data-svc="retrofit" tabindex="0" role="button"><div class="ct" data-i18n="tag.retrofit"></div><div class="ch"><span class="ab" data-i18n="abbr.retrofit"></span><h3 data-i18n="retrofit.t"></h3></div><p data-i18n="retrofit.d"></p><span class="ex" data-i18n="explore2"></span></article></div>
+</div></section>
+
+<section class="s work" id="process"><div class="wrap">
+ <div class="sh rv"><div><div class="eb" data-i18n="w.eb"></div><h2><span style="color:var(--tx)" data-i18n="w.t1"></span><span data-i18n="w.t2"></span></h2></div></div>
+ <div class="steps rv"><div class="st"><i>01</i><h3 data-i18n="w1.t"></h3><p data-i18n="w1.d"></p></div><div class="st"><i>02</i><h3 data-i18n="w2.t"></h3><p data-i18n="w2.d"></p></div><div class="st"><i>03</i><h3 data-i18n="w3.t"></h3><p data-i18n="w3.d"></p></div><div class="st"><i>04</i><h3 data-i18n="w4.t"></h3><p data-i18n="w4.d"></p></div></div>
+</div></section>
+
+<section class="s" id="checks"><div class="wrap">
+ <div class="sh rv"><div><div class="eb" data-i18n="k.eb"></div><h2><span data-i18n="k.t" style="color:var(--tx)"></span></h2></div><p data-i18n="k.p"></p></div>
+ <div class="grid4 rv"><div class="kc"><div class="kmock"><small>01</small><code data-i18n="k1.c"></code><u></u><u class="b"></u><u></u></div><h3 data-i18n="k1.t"></h3><p data-i18n="k1.d"></p></div><div class="kc"><div class="kmock"><small>02</small><code data-i18n="k2.c"></code><u></u><u class="b"></u><u></u></div><h3 data-i18n="k2.t"></h3><p data-i18n="k2.d"></p></div><div class="kc"><div class="kmock"><small>03</small><code data-i18n="k3.c"></code><u></u><u class="b"></u><u></u></div><h3 data-i18n="k3.t"></h3><p data-i18n="k3.d"></p></div><div class="kc"><div class="kmock"><small>04</small><code data-i18n="k4.c"></code><u></u><u class="b"></u><u></u></div><h3 data-i18n="k4.t"></h3><p data-i18n="k4.d"></p></div></div>
+</div></section>
+
+<section class="s contact" id="request"><div class="wrap"><div class="cgrid">
+ <div class="rv"><div class="eb" data-i18n="c.eb"></div><h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.08;margin-top:18px;font-weight:800"><span data-i18n="c.t1"></span><br><span class="hl" data-i18n="c.t2"></span></h2><p class="lead" data-i18n="c.p"></p><a class="phone" id="phoneLink" href="#">+20 100 000 0000</a></div>
+ <form id="f" class="rv" novalidate>
+  <div class="row"><label><span data-i18n="c.name"></span><input id="fn" autocomplete="off"></label><label><span data-i18n="c.car"></span><input id="fc" data-i18n-ph="c.ph.car" autocomplete="off"></label></div>
+  <label><span data-i18n="c.svc"></span><select id="fs"><option value="" data-i18n="c.any"></option><option value="coding" data-i18n="coding.t"></option><option value="diagnostics" data-i18n="diagnostics.t"></option><option value="carplay" data-i18n="carplay.t"></option><option value="navigation" data-i18n="navigation.t"></option><option value="software" data-i18n="software.t"></option><option value="retrofit" data-i18n="retrofit.t"></option></select></label>
+  <label><span data-i18n="c.goal"></span><textarea id="fg" data-i18n-ph="c.ph.goal"></textarea></label>
+  <div class="err" id="err"></div>
+  <button class="btn" type="submit"><span data-i18n="c.send"></span></button>
+ </form>
+</div></div></section>
+
+<section class="s work" id="faq"><div class="wrap faqw">
+ <div class="sh rv"><div><div class="eb" data-i18n="f.eb"></div><h2><span data-i18n="f.t" style="color:var(--tx)"></span></h2></div></div>
+ <div class="rv"><details><summary data-i18n="f1.q"></summary><p data-i18n="f1.a"></p></details><details><summary data-i18n="f2.q"></summary><p data-i18n="f2.a"></p></details><details><summary data-i18n="f3.q"></summary><p data-i18n="f3.a"></p></details><details><summary data-i18n="f4.q"></summary><p data-i18n="f4.a"></p></details></div>
+</div></section>
+
+<footer><div class="wrap"><div class="logo"><span>BM <em>GARAGE</em></span></div><span data-i18n="foot.p"></span><span data-i18n="foot.r"></span></div></footer>
+<a class="fab" id="fab" href="#request" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.400.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg><span>WhatsApp</span></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mb" id="mb"></div></div>
+
+<script>
+const TR={"en": {"nav.services": "Services", "nav.book": "Book now", "hero.eyebrow": "BM GARAGE", "h1": "Engineered", "h2": "Services.", "h3": "Unlimited", "h4": "Potential.", "hero.p": "Coding, diagnostics, CarPlay, maps, software and retrofits. We tell you what your car can do, and what it cannot, before we touch anything.", "scroll": "SCROLL", "more": "Full details", "explore": "Book this one", "note.l": "Bench note", "incl": "What you get", "coding.t": "BMW & MINI Coding", "coding.d": "Your car already has features switched off at the factory. We switch on the ones you want: lights, mirrors, the start-up screen, little things you notice every day. Nothing gets changed without a backup first.", "coding.n": "Usually about an hour. You wait with a coffee.", "coding.c0": "Lights", "coding.c1": "Mirrors", "coding.c2": "Start-up screen", "coding.c3": "Video in motion", "coding.i0": "Backup of your original settings", "coding.i1": "Lights, mirrors and comfort options", "coding.i2": "Start-up screen and display options", "coding.i3": "Everything tested before you drive off", "diagnostics.t": "Advanced Diagnostics", "diagnostics.d": "Warning light on and nobody can tell you why? We connect to every module, read what the car is actually saying, and show you the fault on screen. You leave knowing what is wrong and what it costs, before any part is touched.", "diagnostics.n": "We show you the fault on the screen. No guessing.", "diagnostics.c0": "Fault codes", "diagnostics.c1": "Live data", "diagnostics.c2": "Printed report", "diagnostics.i0": "Every control unit scanned", "diagnostics.i1": "Faults explained in plain words", "diagnostics.i2": "Live data checked while running", "diagnostics.i3": "Printed report to keep", "carplay.t": "Apple CarPlay Activation", "carplay.d": "Maps, music and calls from your iPhone on the car screen. Wired or wireless, depending on what your car supports. We check that first so you do not pay for something that cannot work.", "carplay.n": "Not every car can do wireless. We tell you straight.", "carplay.c0": "Wireless", "carplay.c1": "Wired", "carplay.c2": "Siri", "carplay.i0": "Check your system supports it", "carplay.i1": "Activation, wired or wireless", "carplay.i2": "Pairing with your iPhone", "carplay.i3": "Short test run", "navigation.t": "Navigation Updates", "navigation.d": "Old maps send you down roads that changed years ago. We load the current map for your region and drive a test route so you know it works before you leave.", "navigation.n": "Bring the car with a quarter tank. We drive the test route.", "navigation.c0": "Current maps", "navigation.c1": "Test route", "navigation.c2": "Your region", "navigation.i0": "Current map for your region", "navigation.i1": "Installed and activated", "navigation.i2": "Test route driven", "navigation.i3": "Old version noted, just in case", "software.t": "Software Programming", "software.d": "Some bugs only go away with a software update: a laggy screen, a module that drops out, a gearbox that hesitates. We flash it with the car on a stable power supply, because a dead battery mid-flash is how modules get ruined.", "software.n": "Longer job. We keep the car on charge the whole time.", "software.c0": "ECU flash", "software.c1": "Updates", "software.c2": "Checked after", "software.i0": "Right software version found first", "software.i1": "Flashed on stable power", "software.i2": "Checked before and after", "software.i3": "Faults cleared at the end", "retrofit.t": "Retrofit Solutions", "retrofit.d": "Rear camera, ambient light, a digital cluster: things your model never came with. We fit the part, run the wiring neat, and code it so the car treats it like it was built in.", "retrofit.n": "Send photos of your car first. We quote after we see them.", "retrofit.c0": "Cameras", "retrofit.c1": "Ambient light", "retrofit.c2": "Displays", "retrofit.i0": "Part matched to your exact model", "retrofit.i1": "Neat wiring, no loose ends", "retrofit.i2": "Coded to work like original", "retrofit.i3": "Final test of every function", "b.eyebrow": "Book a service", "b.title": "Pick a day.", "b.sub": "Tell us the car and what you want done. We reply on WhatsApp the same day to confirm.", "b.s1": "Your details", "b.s2": "Your car", "b.s3": "Services", "b.s4": "When", "b.name": "Full name", "b.phone": "WhatsApp number", "b.model": "Model", "b.year": "Year", "b.system": "Current system", "b.select": "Select", "b.notsure": "Not sure", "b.other": "Other", "b.date": "Preferred date", "b.time": "Preferred time", "b.t.m": "Morning", "b.t.a": "Afternoon", "b.t.e": "Evening", "b.notes": "Notes (optional)", "b.submit": "Send on WhatsApp", "b.err": "Please fill in your name, WhatsApp number and choose at least one service.", "b.nodest": "Booking is not connected yet. Your request is shown below so nothing is lost.", "b.sent": "Opening WhatsApp with your request…", "b.msg.h": "Booking request - BM GARAGE", "b.msg.name": "Name", "b.msg.phone": "Phone", "b.msg.car": "Car", "b.msg.sys": "System", "b.msg.svc": "Services", "b.msg.date": "Date", "b.msg.time": "Time", "b.msg.notes": "Notes", "b.ph.name": "Your name", "b.ph.model": "e.g. BMW 320i F30, MINI Cooper", "nav.process": "Process", "nav.checks": "Our checks", "nav.faq": "FAQ", "top.l": "BMW & MINI SPECIALIST", "top.r": "CODING · DIAGNOSTICS · CARPLAY", "hl1": "Your BMW.", "hl2": "Your MINI.", "hl3": "Properly unlocked.", "cta1": "See services", "cta2": "Talk to us", "pill1": "BMW & MINI focus", "pill2": "Direct WhatsApp contact", "pill3": "Backup before every job", "card.eb": "YOUR NEXT SETUP", "card.t": "Built around your car.", "card.p": "Tell us the model and what you want. We answer the same day.", "drag": "Drag the car to turn it", "promo.eb": "BMW · MINI", "promo.t": "What can we do for your car?", "promo.p": "Tell us the chassis and the system you have. We check what can be switched on, added or fixed.", "promo.b": "Find options for my car →", "strip.r": "CAR SOFTWARE. DONE CLEANLY. EXPLAINED PLAINLY.", "s.eb": "SERVICES", "s.t1": "A clear goal.", "s.t2": "A careful job.", "s.p": "Pick what you need. Open any service to see exactly what is included.", "tag.coding": "01 / EVERYDAY", "tag.diagnostics": "02 / FIND THE FAULT", "tag.carplay": "03 / YOUR PHONE", "tag.navigation": "04 / UP TO DATE", "tag.software": "05 / UPDATES", "tag.retrofit": "06 / UPGRADES", "abbr.coding": "COD", "abbr.diagnostics": "DIAG", "abbr.carplay": "CP", "abbr.navigation": "NAV", "abbr.software": "SW", "abbr.retrofit": "RET", "explore2": "Explore service ↗", "close": "Close", "book2": "Book this service", "w.eb": "FROM FIRST MESSAGE TO DONE", "w.t1": "Let's talk about", "w.t2": "what you want changed.", "w1.t": "Tell us about the car", "w1.d": "Model, year and the system it has now.", "w2.t": "Say what you want", "w2.d": "A feature, a fault, or an upgrade you have in mind.", "w3.t": "We check it first", "w3.d": "We say honestly what your car supports, and the price.", "w4.t": "We do the job", "w4.d": "Backup, work, test. You drive off knowing it works.", "k.eb": "OUR CHECKS", "k.t": "Nothing is left to luck.", "k.p": "The same short routine on every car.", "k1.c": "BACKUP · ORIGINAL", "k1.t": "Backup first", "k1.d": "Your original settings are saved before any change.", "k2.c": "SCAN · ALL MODULES", "k2.t": "Full scan", "k2.d": "Every control unit is read, before and after.", "k3.c": "POWER · STABLE", "k3.t": "Stable power", "k3.d": "The car stays on a charger during software work.", "k4.c": "TEST · EVERY FUNCTION", "k4.t": "Tested", "k4.d": "We try each function with you before you leave.", "c.eb": "DIRECT CONTACT", "c.t1": "Your next setup", "c.t2": "starts here.", "c.p": "Send the car and what you have in mind. Your message opens in WhatsApp so you can check it and send it.", "c.name": "Your name", "c.car": "Car", "c.svc": "Service", "c.goal": "What do you want done?", "c.send": "Open in WhatsApp", "c.ph.car": "BMW 320i · 2019 · F30", "c.ph.goal": "Tell us what you want to change...", "c.any": "Not sure yet", "c.err": "Please add your car and pick a service.", "c.msg": "Hello BM GARAGE", "c.m.name": "Name", "c.m.car": "Car", "c.m.svc": "Service", "c.m.goal": "Details", "f.eb": "BEFORE YOU MESSAGE", "f.t": "A few useful answers.", "f1.q": "What should I send in my first message?", "f1.a": "The model and year, the screen type if you know it, and what you want done. A photo of the dashboard helps.", "f2.q": "Can you tell me the price before the work?", "f2.a": "Yes. We check the car first and give you the price before we start.", "f3.q": "Is it safe for my car?", "f3.a": "We back up your original settings first, and we can put them back if you change your mind.", "f4.q": "How long does a job take?", "f4.a": "Coding is often about an hour. Software work and retrofits take longer, and we tell you before we begin.", "foot.p": "BMW & MINI. Car software, done carefully.", "foot.r": "Demo content. Details are placeholders.", "modal.h": "What you get"}, "ar": {"nav.services": "الخدمات", "nav.book": "احجز الآن", "hero.eyebrow": "BM GARAGE", "h1": "خدمات", "h2": "هندسية.", "h3": "إمكانات", "h4": "بلا حدود.", "hero.p": "كودينج وتشخيص وكاربلاي وخرائط وسوفت وير وتطوير. بنقولك عربيتك تقدر تعمل إيه ومتقدرش، قبل ما نلمس أي حاجة.", "scroll": "انزل تحت", "more": "التفاصيل كاملة", "explore": "احجز الخدمة دي", "note.l": "ملاحظة من الورشة", "incl": "هتاخد إيه", "coding.t": "برمجة وكودينج BMW و MINI", "coding.d": "سيارتك فيها مزايا مقفولة من المصنع. إحنا نفتح اللي تحبها: الإضاءة والمرايات وشاشة التشغيل وحاجات صغيرة هتلاحظها كل يوم. ومفيش حاجة بتتغير قبل ما ناخد نسخة احتياطية.", "coding.n": "غالبًا حوالي ساعة. بتستنى وانت بتشرب قهوة.", "coding.c0": "الإضاءة", "coding.c1": "المرايات", "coding.c2": "شاشة التشغيل", "coding.c3": "الفيديو أثناء الحركة", "coding.i0": "نسخة احتياطية من إعداداتك الأصلية", "coding.i1": "الإضاءة والمرايات وخيارات الراحة", "coding.i2": "شاشة التشغيل وخيارات العرض", "coding.i3": "كل حاجة بتتجرب قبل ما تمشي", "diagnostics.t": "التشخيص المتقدم", "diagnostics.d": "لمبة العطل منورة ومحدش عارف السبب؟ بنوصل على كل الوحدات ونقرأ اللي العربية بتقوله فعلًا، ونوريك العطل على الشاشة. تمشي وانت عارف المشكلة إيه وهتكلف كام، قبل ما نلمس أي قطعة.", "diagnostics.n": "بنوريك العطل على الشاشة. من غير تخمين.", "diagnostics.c0": "أكواد الأعطال", "diagnostics.c1": "البيانات الحية", "diagnostics.c2": "تقرير مطبوع", "diagnostics.i0": "فحص كل وحدات التحكم", "diagnostics.i1": "شرح الأعطال بكلام بسيط", "diagnostics.i2": "قراءة البيانات الحية أثناء التشغيل", "diagnostics.i3": "تقرير مطبوع تحتفظ بيه", "carplay.t": "تفعيل Apple CarPlay", "carplay.d": "الخرائط والموسيقى والمكالمات من الآيفون على شاشة العربية. بالسلك أو لاسلكي حسب اللي عربيتك تدعمه. بنتأكد الأول عشان متدفعش في حاجة مش هتشتغل.", "carplay.n": "مش كل العربيات تدعم اللاسلكي. بنقولك الحقيقة من الأول.", "carplay.c0": "لاسلكي", "carplay.c1": "بالسلك", "carplay.c2": "Siri", "carplay.i0": "نتأكد إن نظامك يدعمه", "carplay.i1": "التفعيل، بالسلك أو لاسلكي", "carplay.i2": "ربطه بالآيفون", "carplay.i3": "تجربة قصيرة", "navigation.t": "تحديث الخرائط", "navigation.d": "الخرائط القديمة بتودّيك في طرق اتغيرت من سنين. بنركّب خريطة منطقتك الحالية ونجرّب مسار فعلي عشان تتأكد إنها شغالة قبل ما تمشي.", "navigation.n": "هات العربية وفيها ربع خزان. هنجرّب المسار بالسواقة.", "navigation.c0": "خرائط حديثة", "navigation.c1": "مسار تجريبي", "navigation.c2": "منطقتك", "navigation.i0": "خريطة حديثة لمنطقتك", "navigation.i1": "تركيب وتفعيل", "navigation.i2": "مسار تجريبي بالسواقة", "navigation.i3": "نسجّل النسخة القديمة احتياطي", "software.t": "برمجة السوفت وير", "software.d": "في أعطال مبتتحلش غير بتحديث السوفت وير: شاشة بطيئة، أو وحدة بتفصل، أو فتيس متردد. بنعمل الفلاش والعربية على مصدر كهرباء ثابت، لأن البطارية لو وقعت في نص الفلاش بتبوّظ الوحدة.", "software.n": "شغلانة أطول. العربية بتفضل على الشاحن طول الوقت.", "software.c0": "فلاش ECU", "software.c1": "تحديثات", "software.c2": "فحص بعد البرمجة", "software.i0": "نحدد النسخة المناسبة الأول", "software.i1": "فلاش على كهرباء ثابتة", "software.i2": "فحص قبل وبعد", "software.i3": "مسح الأعطال في الآخر", "retrofit.t": "حلول التطوير (Retrofit)", "retrofit.d": "كاميرا خلفية، إضاءة داخلية، عدادات ديجيتال: حاجات موديلك مجاش بيها. بنركّب القطعة ونرتب الوصلات ونبرمجها عشان العربية تتعامل معاها كأنها من المصنع.", "retrofit.n": "ابعت صور عربيتك الأول. بنسعّر بعد ما نشوفها.", "retrofit.c0": "كاميرات", "retrofit.c1": "إضاءة داخلية", "retrofit.c2": "شاشات", "retrofit.i0": "القطعة مناسبة لموديلك بالظبط", "retrofit.i1": "توصيلات مرتبة من غير أسلاك سايبة", "retrofit.i2": "برمجة لتشتغل زي الأصلي", "retrofit.i3": "اختبار نهائي لكل وظيفة", "b.eyebrow": "احجز خدمة", "b.title": "اختار يوم.", "b.sub": "قولنا العربية وعايز تعمل إيه. بنرد على واتساب في نفس اليوم نأكد الميعاد.", "b.s1": "بياناتك", "b.s2": "سيارتك", "b.s3": "الخدمات", "b.s4": "الموعد", "b.name": "الاسم بالكامل", "b.phone": "رقم واتساب", "b.model": "الموديل", "b.year": "السنة", "b.system": "النظام الحالي", "b.select": "اختر", "b.notsure": "لا أعرف", "b.other": "أخرى", "b.date": "التاريخ المفضل", "b.time": "الوقت المفضل", "b.t.m": "صباحًا", "b.t.a": "بعد الظهر", "b.t.e": "مساءً", "b.notes": "ملاحظات (اختياري)", "b.submit": "ابعت على واتساب", "b.err": "من فضلك اكتب الاسم ورقم واتساب واختر خدمة واحدة على الأقل.", "b.nodest": "الحجز غير مربوط بعد. طلبك معروض بالأسفل حتى لا يضيع.", "b.sent": "جارٍ فتح واتساب بطلبك…", "b.msg.h": "طلب حجز - BM GARAGE", "b.msg.name": "الاسم", "b.msg.phone": "الهاتف", "b.msg.car": "السيارة", "b.msg.sys": "النظام", "b.msg.svc": "الخدمات", "b.msg.date": "التاريخ", "b.msg.time": "الوقت", "b.msg.notes": "ملاحظات", "b.ph.name": "اكتب اسمك", "b.ph.model": "مثال: BMW 320i F30", "nav.process": "طريقة الشغل", "nav.checks": "فحوصاتنا", "nav.faq": "أسئلة", "top.l": "متخصصون في BMW و MINI", "top.r": "كودينج · تشخيص · كاربلاي", "hl1": "عربيتك BMW.", "hl2": "أو MINI.", "hl3": "بإمكانات مفتوحة.", "cta1": "شوف الخدمات", "cta2": "كلمنا", "pill1": "تخصص BMW و MINI", "pill2": "تواصل مباشر على واتساب", "pill3": "نسخة احتياطية قبل كل شغلانة", "card.eb": "التعديل الجاي", "card.t": "متفصّل على عربيتك.", "card.p": "قولنا الموديل وعايز إيه. بنرد في نفس اليوم.", "drag": "اسحب العربية عشان تلفها", "promo.eb": "BMW · MINI", "promo.t": "نقدر نعمل إيه لعربيتك؟", "promo.p": "قولنا الشاسيه والنظام اللي عندك. بنشوف إيه اللي ينفع يتفعّل أو يتضاف أو يتصلّح.", "promo.b": "شوف الخيارات لعربيتي ←", "strip.r": "سوفت وير العربية. بشغل نضيف. وبشرح بسيط.", "s.eb": "الخدمات", "s.t1": "هدف واضح.", "s.t2": "شغل بعناية.", "s.p": "اختار اللي محتاجه. افتح أي خدمة وشوف بالظبط هتاخد إيه.", "tag.coding": "01 / يومي", "tag.diagnostics": "02 / نلاقي العطل", "tag.carplay": "03 / موبايلك", "tag.navigation": "04 / محدّث", "tag.software": "05 / تحديثات", "tag.retrofit": "06 / تطوير", "abbr.coding": "COD", "abbr.diagnostics": "DIAG", "abbr.carplay": "CP", "abbr.navigation": "NAV", "abbr.software": "SW", "abbr.retrofit": "RET", "explore2": "شوف الخدمة ↖", "close": "إغلاق", "book2": "احجز الخدمة دي", "w.eb": "من أول رسالة لحد التسليم", "w.t1": "قولنا", "w.t2": "عايز تغيّر إيه.", "w1.t": "قولنا عن العربية", "w1.d": "الموديل والسنة والنظام اللي عليها دلوقتي.", "w2.t": "قولنا عايز إيه", "w2.d": "ميزة، أو عطل، أو تطوير في دماغك.", "w3.t": "بنفحصها الأول", "w3.d": "بنقولك بصراحة عربيتك تدعم إيه، والسعر.", "w4.t": "بننفّذ الشغل", "w4.d": "نسخة احتياطية، شغل، اختبار. تمشي وانت متأكد إنه شغال.", "k.eb": "فحوصاتنا", "k.t": "مفيش حاجة بالحظ.", "k.p": "نفس الروتين القصير على كل عربية.", "k1.c": "BACKUP · ORIGINAL", "k1.t": "نسخة احتياطية الأول", "k1.d": "إعداداتك الأصلية بتتحفظ قبل أي تغيير.", "k2.c": "SCAN · ALL MODULES", "k2.t": "فحص كامل", "k2.d": "كل الوحدات بتتقرا قبل وبعد.", "k3.c": "POWER · STABLE", "k3.t": "كهرباء ثابتة", "k3.d": "العربية بتفضل على الشاحن أثناء شغل السوفت وير.", "k4.c": "TEST · EVERY FUNCTION", "k4.t": "اختبار", "k4.d": "بنجرّب كل وظيفة معاك قبل ما تمشي.", "c.eb": "تواصل مباشر", "c.t1": "تعديلك الجاي", "c.t2": "يبدأ من هنا.", "c.p": "ابعتلنا العربية وعايز إيه. رسالتك بتفتح على واتساب تراجعها وتبعتها.", "c.name": "اسمك", "c.car": "العربية", "c.svc": "الخدمة", "c.goal": "عايز نعمل إيه؟", "c.send": "افتح على واتساب", "c.ph.car": "BMW 320i · 2019 · F30", "c.ph.goal": "قولنا عايز تغيّر إيه...", "c.any": "لسه مش متأكد", "c.err": "اكتب العربية واختار خدمة.", "c.msg": "أهلاً BM GARAGE", "c.m.name": "الاسم", "c.m.car": "العربية", "c.m.svc": "الخدمة", "c.m.goal": "التفاصيل", "f.eb": "قبل ما تبعت", "f.t": "إجابات مفيدة.", "f1.q": "أبعت إيه في أول رسالة؟", "f1.a": "الموديل والسنة، ونوع الشاشة لو تعرفه، وعايز إيه. صورة للتابلوه بتفيد.", "f2.q": "تقدروا تقولوا السعر قبل الشغل؟", "f2.a": "أيوه. بنفحص العربية الأول ونقولك السعر قبل ما نبدأ.", "f3.q": "آمن على عربيتي؟", "f3.a": "بناخد نسخة من إعداداتك الأصلية الأول، ونقدر نرجّعها لو غيرت رأيك.", "f4.q": "الشغلانة بتاخد كام وقت؟", "f4.a": "الكودينج غالبًا حوالي ساعة. السوفت وير والتطوير أطول، وبنقولك قبل ما نبدأ.", "foot.p": "BMW و MINI. سوفت وير العربية بعناية.", "foot.r": "محتوى تجريبي. البيانات مؤقتة.", "modal.h": "هتاخد إيه"}};
+const BOOKING_CONFIG={whatsapp:'201000000000'};
+let lang=localStorage.getItem('bmg-lang')||'en';
+const t=k=>(TR[lang]&&TR[lang][k])||TR.en[k]||k;
+function apply(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+ document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';
+ document.getElementById('phoneLink').textContent=BOOKING_CONFIG.whatsapp.replace(/^20/,'+20 ').replace(/(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3');
+}
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('bmg-lang',lang)}catch(e){}apply();if(cur)openSvc(cur)};
+const waLink=(txt)=>'https://wa.me/'+BOOKING_CONFIG.whatsapp+(txt?'?text='+encodeURIComponent(txt):'');
+document.getElementById('phoneLink').onclick=e=>{e.preventDefault();window.open(waLink(),'_blank','noopener')};
+document.getElementById('fab').onclick=e=>{e.preventDefault();window.open(waLink(),'_blank','noopener')};
+let cur=null;const modal=document.getElementById('modal'),mb=document.getElementById('mb');
+function openSvc(s){cur=s;
+ const tags=[0,1,2,3].map(i=>t(s+'.c'+i)).filter(x=>x&&!/\.c\d$/.test(x));
+ const li=[0,1,2,3].map(i=>'<li>'+t(s+'.i'+i)+'</li>').join('');
+ mb.innerHTML=`<button class="x" aria-label="${t('close')}">✕</button><div class="ct" style="color:#4ea0ff;font-size:11px;letter-spacing:.16em">${t('tag.'+s)}</div><h3>${t(s+'.t')}</h3><p>${t(s+'.d')}</p><div class="tg">${tags.map(x=>'<span>'+x+'</span>').join('')}</div><div class="nt"><b>${t('note.l')}</b>${t(s+'.n')}</div><h4>${t('modal.h')}</h4><ul>${li}</ul><a class="btn" href="#request" id="bk">${t('book2')}</a>`;
+ modal.classList.add('on');document.body.style.overflow='hidden';
+ mb.querySelector('.x').onclick=closeM;mb.querySelector('#bk').onclick=e=>{e.preventDefault();document.getElementById('fs').value=s;closeM();document.getElementById('request').scrollIntoView({behavior:'smooth'})};
+ history.replaceState(null,'','#/s/'+s)}
+function closeM(){modal.classList.remove('on');document.body.style.overflow='';cur=null;if(location.hash.startsWith('#/s/'))history.replaceState(null,'','#services')}
+modal.onclick=e=>{if(e.target===modal)closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openSvc(c.dataset.svc);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSvc(c.dataset.svc)}}});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+ const n=fn.value.trim(),c=fc.value.trim(),s=fs.value,g=fg.value.trim();
+ if(!c||!s){err.textContent=t('c.err');return}err.textContent='';
+ const sv=s?t(s+'.t'):t('c.any');
+ const msg=[t('c.msg'),n&&t('c.m.name')+': '+n,t('c.m.car')+': '+c,t('c.m.svc')+': '+sv,g&&t('c.m.goal')+': '+g].filter(Boolean).join('\n');
+ window.open(waLink(msg),'_blank','noopener')};
+apply();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const h=location.hash.match(/^#\/s\/(\w+)/);if(h&&TR.en[h[1]+'.t'])openSvc(h[1]);
+</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const host=document.querySelector('.hero-car');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:innerWidth>600,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<600?1.4:1.7));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;host.prepend(renderer.domElement);
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.1,80);
+ const pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromScene(new RoomEnvironment(),.04);scene.environment=env.texture;pmrem.dispose();
+ scene.add(new T.HemisphereLight(0xacc9f9,0x040710,1.8));
+ for(const[p,c,i]of [[[0,5,4],0xc4d7f7,3.5],[[-4,2,-3],0x075bff,8],[[4,2,2],0x55baff,4]]){const l=new T.DirectionalLight(c,i);l.position.set(...p);scene.add(l)}
+ const disk=new T.Mesh(new T.CircleGeometry(3.1,64),new T.MeshBasicMaterial({color:0x03143b,transparent:true,opacity:.45,depthWrite:false}));disk.rotation.x=-Math.PI/2;disk.position.y=-.03;scene.add(disk);
+ const ring=new T.Mesh(new T.TorusGeometry(2.7,.012,6,100),new T.MeshBasicMaterial({color:0x268dff,transparent:true,opacity:.7}));ring.rotation.x=Math.PI/2;ring.scale.y=.78;ring.position.y=-.02;scene.add(ring);
+ const pivot=new T.Group();scene.add(pivot);let model,angle=-.2,drag=false,lastX=0,visible=true,lastFrame=0,lastTouch=0;
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(w/h<1.4?6:5.8,w/h<1.4?3:3.1,w/h<1.4?6.5:6.3);camera.lookAt(0,.6,0);camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);resize();
+ const loader=new GLTFLoader(),draco=new DRACOLoader();draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');loader.setDRACOLoader(draco);
+ loader.load('./car.glb',g=>{model=g.scene;const box=new T.Box3().setFromObject(model),sz=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3()),scale=4.7/Math.max(sz.x,sz.z);model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);model.traverse(o=>{if(o.isMesh){o.material.roughness=.88;o.material.metalness=.08;o.material.color.setRGB(.22,.25,.31);o.material.envMapIntensity=.25;o.material.normalScale?.set(.08,.08)}});pivot.add(model);draco.dispose();});
+ host.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;host.setPointerCapture(e.pointerId)},{passive:true});
+ host.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-lastX)*.009;lastX=e.clientX;lastTouch=performance.now()},{passive:true});
+ host.addEventListener('pointerup',()=>{drag=false;lastTouch=performance.now()},{passive:true});host.addEventListener('pointercancel',()=>drag=false);
+ new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(host);
+ renderer.setAnimationLoop(t=>{if(!visible||document.hidden||t-lastFrame<32)return;const dt=Math.min((t-lastFrame)/1000,.05);lastFrame=t;if(model&&!drag&&!reduced&&t-lastTouch>1800)angle+=dt*.22;pivot.rotation.y=window.previewAngle??angle;renderer.render(scene,camera)});
+}catch(e){}
+</script>
+</body></html>
